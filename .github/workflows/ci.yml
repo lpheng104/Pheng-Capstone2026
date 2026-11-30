@@ -40,6 +40,10 @@ jobs:
           cache-dependency-path: requirements.lock
       - name: Install from hash lock, migrate and seed
         run: python script/setup
+      - name: Check configuration contract and source drift
+        run: |
+          .venv/bin/python code/check_config.py .env.example .env
+          .venv/bin/python code/check_config.py .env.example .env --scan src
       - name: Lint
         run: .venv/bin/python script/lint
       - name: Audit secrets in full history and source

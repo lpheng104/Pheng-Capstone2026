@@ -1,0 +1,40 @@
+{
+  "source": "origin/main",
+  "date": "2026-11-29",
+  "kind": "static structure only; not a rubric score or release approval",
+  "passed": 0,
+  "total": 10,
+  "checks": {
+    "annotated_configuration_contract": false,
+    "required_values_have_no_contract_defaults": false,
+    "one_documented_script_path": false,
+    "named_startup_configuration_guard": false,
+    "setup_safety_and_next_command": false,
+    "dependency_notices_present": false,
+    "license_spdx_in_readme": false,
+    "handoff_all_template_sections": false,
+    "rollback_and_data_question_documented": false,
+    "release_checklist_and_changelog": false
+  },
+  "structural_remediation": [
+    "annotated_configuration_contract",
+    "required_values_have_no_contract_defaults",
+    "one_documented_script_path",
+    "named_startup_configuration_guard",
+    "setup_safety_and_next_command",
+    "dependency_notices_present",
+    "license_spdx_in_readme",
+    "handoff_all_template_sections",
+    "rollback_and_data_question_documented",
+    "release_checklist_and_changelog"
+  ],
+  "release_blockers_not_automatically_verified": [
+    "Liam Pheng outside-development-machine end-to-end execution and explanation before commit",
+    "Owner review and human-written final release notes; institution/template permission review",
+    "Final exact-commit CI and complete regression checks after commit authorization",
+    "Annotated lower-version tag and published prerelease after approval",
+    "Deploy exact release tag SHA, record deploy provenance and fresh visitor evidence",
+    "Actually rehearse and time a real-deploy rollback; record database compatibility",
+    "Liam Pheng hours-log update and dashboard billing/transfer/secret review"
+  ]
+}

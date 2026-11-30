@@ -4,14 +4,17 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-const config = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-  .split(/\r?\n/).filter(x => x && !x.startsWith('#')).map(x => {
-    const i=x.indexOf('='); return [x.slice(0,i),x.slice(i+1)];
-  }));
+// Use the same dotenv parser as setup; quoted private values must round-trip.
+// Capture in memory only: never log the resulting configuration or child output.
+const python = path.join(root, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+const config = JSON.parse(execFileSync(python, ['-c',
+  'import json; from dotenv import dotenv_values; print(json.dumps(dotenv_values(".env")))'],
+  {cwd: root, encoding: 'utf8'}));
 const output = path.resolve(process.env.DEMO_OUTPUT || path.join(root,'.runtime','recording'));
-const base = process.env.DEMO_BASE_URL || 'http://127.0.0.1:5010';
+const base = process.env.DEMO_BASE_URL || 'http://127.0.0.1:5000';
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 
 (async () => {

@@ -1,0 +1,29 @@
+{
+  "source": "uncommitted review working tree",
+  "date": "2026-11-29",
+  "kind": "static structure only; not a rubric score or release approval",
+  "passed": 10,
+  "total": 10,
+  "checks": {
+    "annotated_configuration_contract": true,
+    "required_values_have_no_contract_defaults": true,
+    "one_documented_script_path": true,
+    "named_startup_configuration_guard": true,
+    "setup_safety_and_next_command": true,
+    "dependency_notices_present": true,
+    "license_spdx_in_readme": true,
+    "handoff_all_template_sections": true,
+    "rollback_and_data_question_documented": true,
+    "release_checklist_and_changelog": true
+  },
+  "structural_remediation": [],
+  "release_blockers_not_automatically_verified": [
+    "Liam Pheng outside-development-machine end-to-end execution and explanation before commit",
+    "Owner review and human-written final release notes; institution/template permission review",
+    "Final exact-commit CI and complete regression checks after commit authorization",
+    "Annotated lower-version tag and published prerelease after approval",
+    "Deploy exact release tag SHA, record deploy provenance and fresh visitor evidence",
+    "Actually rehearse and time a real-deploy rollback; record database compatibility",
+    "Liam Pheng hours-log update and dashboard billing/transfer/secret review"
+  ]
+}

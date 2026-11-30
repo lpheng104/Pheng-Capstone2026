@@ -1,6 +1,6 @@
 # Accountabilibuddy
 
-Owner: Liam Pheng · Instructor: Dr. Litman · Documentation draft: 2026-11-22.
+Owner: Liam Pheng · Instructor: Dr. Litman · Release draft: 2026-11-29 · Candidate: 0.9.1 (not yet tagged).
 
 ## 1. What it is, audience and non-goals
 
@@ -20,16 +20,19 @@ Canonical local instructions below use **Windows PowerShell**, a new checkout, a
 |---|---|---|---|
 | Git; drafting machine reports 2.56.0.windows.4 | `git --version` | `git version 2...`; record your exact version | Install Git from its official distribution; restart the terminal if not found. |
 | Python exactly 3.12.14 | `python --version` | `Python 3.12.14` | Select the pinned interpreter; setup rejects a different patch. Do not edit the pin merely to bypass that check. |
-| MongoDB server 8.0.17 | `mongod --version` | First version line `db version v8.0.17` | Install the pinned official server or use the Docker alternative below. A Python MongoDB driver is not a running server. |
+| MongoDB server 8.0.17 | `mongod --version` | First version line `db version v8.0.17` | Install the pinned official server; a Python driver is not a server. A Python MongoDB driver is not a running server. |
 | Disposable loopback MongoDB | `Test-NetConnection 127.0.0.1 -Port 27017 -InformationLevel Quiet` | `True` | Start the isolated server first; `False` means setup cannot connect. |
 
-MongoDB must already be running before install/setup. If using Docker instead of native MongoDB, check `docker version` first: both Client and Server sections must appear. Then:
+One setup path is supported: `python script/setup`, using native MongoDB 8.0.17 on loopback. No Dockerfile/Compose application setup is shipped. A running MongoDB server is a prerequisite, not a second application installer.
+
+If no local server is already listening, in a dedicated PowerShell terminal:
 
 ```powershell
-docker run --name accountabilibuddy-m13 --publish 127.0.0.1:27017:27017 --detach mongo:8.0.17
+New-Item -ItemType Directory -Force .runtime/mongo-data
+mongod --dbpath .runtime/mongo-data --bind_ip 127.0.0.1 --port 27017
 ```
 
-Expected: a generated container ID, not a fixed string. A port conflict means another server already uses 27017; do not stop it without identifying its owner. A Docker daemon error means Docker is not running. This Docker path has **not** been run by the human tester for this milestone; actual versions/output belong in the [command record](docs/command-verification.md).
+Expected: `Waiting for connections`; keep this terminal open. Stop this instance with Ctrl+C after stopping the app. If the port is occupied, identify its owner before proceeding. Do not stop another person's database. Never use the public Atlas database for this seeded setup.
 
 ## 4. Install
 
@@ -38,19 +41,13 @@ git clone https://github.com/lpheng104/Pheng-Capstone2026.git
 Set-Location Pheng-Capstone2026
 ```
 
-Expected: Git completes the clone without error; PowerShell changes to the cloned directory. A clone of `main` will not contain unmerged documentation changes. For the pre-merge documentation trial only, after cloning use:
-
-```powershell
-git switch --track origin/codex/milestone-13-review
-```
-
-Expected: the review branch is selected. This command will no longer apply if the remote review branch has been deleted; use the final reviewed commit instead. The tester must discover this instruction from the repository, not receive a verbal branch hint.
+Expected: clone completes and the shell enters the checkout. After release publication, use `git switch --detach v0.9.1`; that tag does not exist in this uncommitted review draft. For pre-commit outside-machine verification, use the prepared review bundle described in [deployment](docs/deployment.md#2-required-outside-machine-run-before-commit); do not select the deleted Milestone 13 branch.
 
 ```powershell
 python script/setup
 ```
 
-Expected success signals: dependencies install from `requirements.lock` with hash checking, `APPLIED 0001` (or `ALREADY APPLIED 0001` on repeat), then `SEEDED`, `START with script/start` and a generated `UNIT /units/...` URL. Exact IDs are variable. Exit must be zero. Setup creates `.venv` and ignored `.env`, migrates and seeds; it is not just a package install. Do not proceed after `COMMAND FAILED: ...`.
+Expected success signals: dependencies install from `requirements.lock` with hash checking, `APPLIED 0001` (or `ALREADY APPLIED 0001` on repeat), then `SEEDED`, `START with script/start` and a generated `UNIT /units/...` URL. Exact IDs are variable. Exit must be zero. Setup creates `.venv` and ignored `.env`, migrates and seeds; it is not just a package install. Setup also prints `SETUP COMPLETE. Next:` and the expected health URL. It validates the Python and MongoDB pins and refuses remote/credential-bearing seed URIs. Do not proceed after `COMMAND FAILED: ...`.
 
 ## 5. Configure
 
@@ -59,9 +56,9 @@ Open the newly generated `.env` privately. Do not publish it, paste it into an i
 | Variable | Local meaning |
 |---|---|
 | SECRET_KEY | Generated signing secret; stable across app restarts; changing it invalidates cookies. |
-| MONGODB_URI | Default local MongoDB URI; contains credentials when using Atlas. |
-| MONGODB_DATABASE | Default `accountabilibuddy_skeleton`; setup permits only dedicated `*_skeleton` or `test_*` names. |
-| ADMIN_USERNAME | Default `skeleton_admin`; the one global admin username, not a pre-created account. |
+| MONGODB_URI | Required at app startup, with no runtime fallback. Setup creates a loopback-only local URI; hosting uses a private Atlas URI. |
+| MONGODB_DATABASE | Required at app startup, with no runtime fallback. Setup creates `accountabilibuddy_skeleton` and permits only dedicated `*_skeleton` or `test_*` names. |
+| ADMIN_USERNAME | Required at app startup. Setup chooses `skeleton_admin`; the sole global admin username, not a pre-created account. |
 | ADMIN_SETUP_TOKEN | Generated private code for initial admin registration; not a login password. |
 | COOKIE_SECURE | `false` for local HTTP; `true` for Render HTTPS. |
 | SKELETON_PASSWORD | Generated password for synthetic fixture accounts; setup does not print it. |
@@ -89,7 +86,7 @@ $env:M11_MONGO_PORT='27017'
 .\.venv\Scripts\python.exe -m pytest -q -rx
 ```
 
-Expected baseline signal: `70 passed, 4 xfailed`, exit zero, and all three real integration tests executed. Durations and warnings vary. An `xfail` is an open known defect, not a passed requirement. Missing M11_MONGO_PORT skips the three integration tests and is not a valid full run. The tests create and drop only uniquely named `test_m11_*` databases on the specified loopback port.
+Historical baseline signal: `70 passed, 4 xfailed`; the Milestone 14 draft adds configuration regressions, so see [current checks](docs/milestone-14-validation.md) for its count, exit zero, and all three real integration tests executed. Durations and warnings vary. An `xfail` is an open known defect, not a passed requirement. Missing M11_MONGO_PORT skips the three integration tests and is not a valid full run. The tests create and drop only uniquely named `test_m11_*` databases on the specified loopback port.
 
 With the local server still running:
 
@@ -126,10 +123,10 @@ See [runbook](docs/runbook.md) for the defect-based failure catalogue and recove
 
 ## 10. License
 
-[MIT](LICENSE), copyright 2026 Accountabilibuddy contributors. The license applies to project source, not ownership of hosted provider services or user data. Keep third-party license notices when redistributing dependencies.
+SPDX-License-Identifier: **MIT**. [MIT](LICENSE), copyright 2026 Accountabilibuddy contributors. The license applies to project source, not ownership of hosted provider services or user data. Keep [third-party notices](THIRD-PARTY-NOTICES.md) and `third_party/licenses/` when redistributing dependencies. The license inventory includes every distribution in the shared runtime/development lock.
 
 ## 11. Contact and further reading
 
-Maintainer: Liam Pheng, via [repository issues](https://github.com/lpheng104/Pheng-Capstone2026/issues); course reviewer: Dr. Litman. Never post credentials or sensitive unit information. Start with [architecture §0](docs/architecture.md#0--overview-as-built), [onboarding](docs/onboarding.md), [ADR index](docs/adr/README.md), [requirements](docs/requirements.md) and [AI disclosure](docs/ai-usage.md).
+Maintainer: Liam Pheng, via [repository issues](https://github.com/lpheng104/Pheng-Capstone2026/issues); course reviewer: Dr. Litman. Never post credentials or sensitive unit information. Release operations: [deployment](docs/deployment.md), [handoff](docs/handoff.md), [release checklist](docs/release-checklist.md). Start with [architecture §0](docs/architecture.md#0--overview-as-built), [onboarding](docs/onboarding.md), [ADR index](docs/adr/README.md), [requirements](docs/requirements.md) and [AI disclosure](docs/ai-usage.md).
 
 **Evidence boundary:** these are AI-assisted documentation instructions with historical engineering evidence. Liam Pheng and the real tester must execute and record them independently. The [command ledger](docs/command-verification.md) distinguishes observed history from uncompleted human verification. A successful assistant or CI run cannot fill the human test form.

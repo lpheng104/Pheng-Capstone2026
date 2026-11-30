@@ -1,0 +1,44 @@
+{
+  "operator": "OpenAI Codex assistant; NOT Liam Pheng human verification",
+  "environment": "existing Windows development PC; isolated checkout and dedicated loopback MongoDB",
+  "start_utc": "2026-11-29T23:13:18.793949+00:00",
+  "end_utc": "2026-11-29T23:15:07.096107+00:00",
+  "checks": [
+    {
+      "check": "setup-first",
+      "exit": 0,
+      "seconds": 92.28
+    },
+    {
+      "check": "setup-second",
+      "exit": 0,
+      "seconds": 7.14
+    },
+    {
+      "check": "setup-repeat-no-install",
+      "exit": 0,
+      "seconds": 3.03
+    },
+    {
+      "check": "idempotence-counts-identity-and-private-config",
+      "exit": 0,
+      "collection_counts": {
+        "memberships": 1,
+        "sessions": 0,
+        "login_attempts": 0,
+        "responses": 1,
+        "users": 1,
+        "units": 1,
+        "schema_migrations": 1,
+        "events": 1,
+        "messages": 1
+      }
+    },
+    {
+      "check": "config-all",
+      "exit": 1,
+      "seconds": 0.61
+    }
+  ],
+  "processes_stopped": true
+}

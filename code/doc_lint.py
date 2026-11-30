@@ -8,6 +8,9 @@ ROOT=Path(__file__).resolve().parents[1]
 NAMES=['README.md','docs/runbook.md','docs/onboarding.md','docs/adr/README.md',
        'docs/adr/0005-admin-bootstrap-boundary.md','docs/clean-machine-test.md',
        'docs/clean-machine-format-example.md','docs/command-verification.md']
+NAMES += ['THIRD-PARTY-NOTICES.md', 'CHANGELOG.md', 'docs/deployment.md',
+          'docs/handoff.md', 'docs/backlog-handoff.md', 'docs/release-checklist.md',
+          'docs/release-notes.md', 'docs/milestone-14-review.md', 'docs/milestone-14-validation.md']
 
 
 def check():

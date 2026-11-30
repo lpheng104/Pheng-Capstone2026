@@ -5,8 +5,11 @@ import hashlib
 import os
 from pathlib import Path
 import secrets
+import shutil
+import socket
 import subprocess
 import sys
+from urllib.parse import urlsplit
 import venv
 import zipfile
 
@@ -15,11 +18,15 @@ sys.path[:0] = [str(ROOT), str(ROOT)]
 PYTHON = ROOT/'.venv'/('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
 
 
+class SetupError(ValueError):
+    """Safe prerequisite feedback; never include private configuration values."""
+
+
 def check_runtime():
     wanted = (ROOT/'.python-version').read_text().strip()
     actual = '.'.join(map(str, sys.version_info[:3]))
     if wanted != actual:
-        raise RuntimeError(f'Python {wanted} is required; this interpreter is {actual}.')
+        raise SetupError(f'Python {wanted} is required; this interpreter is {actual}.')
 
 
 def load_config():
@@ -29,6 +36,8 @@ def load_config():
 
 def setup(no_install=False):
     check_runtime()
+    if not shutil.which('git'):
+        raise SetupError('Git is required. Install Git and reopen the terminal.')
     if not no_install:
         if not PYTHON.exists():
             venv.EnvBuilder(with_pip=True).create(ROOT/'.venv')
@@ -38,27 +47,52 @@ def setup(no_install=False):
         subprocess.run([str(PYTHON), str(Path(__file__)), 'setup', '--no-install'],
                        check=True, cwd=ROOT)
         return
-    from dotenv import dotenv_values
+    from dotenv import dotenv_values, set_key
+    from src.configuration import database_settings, require
     path = ROOT/'.env'
     values = dotenv_values(path) if path.exists() else dotenv_values(ROOT/'.env.example')
     defaults = {
         'SECRET_KEY': secrets.token_urlsafe(48),
         'ADMIN_SETUP_TOKEN': secrets.token_urlsafe(32),
         'SKELETON_PASSWORD': 'Demo!'+secrets.token_urlsafe(24),
+        'MONGODB_URI': 'mongodb://127.0.0.1:27017/?retryReads=false&retryWrites=false',
+        'MONGODB_DATABASE': 'accountabilibuddy_skeleton',
+        'ADMIN_USERNAME': 'skeleton_admin',
     }
     # Preserve existing values; replace only empty example fields.
     for name, value in defaults.items():
         if not values.get(name):
             values[name] = os.environ.get(name) or value
+    effective = {**values, **{k: os.environ[k] for k in values if k in os.environ}}
     if any('\n' in str(v) or '\r' in str(v) for v in values.values()):
-        raise ValueError('Configuration values must be single-line.')
-    path.write_text(''.join(f'{k}={v or ""}\n' for k,v in values.items()), encoding='utf-8')
+        raise SetupError('Configuration values must be single-line.')
+    uri, name = database_settings(effective)
+    parsed = urlsplit(uri)
+    if (parsed.scheme != 'mongodb' or parsed.hostname not in {'127.0.0.1', 'localhost'}
+            or parsed.username is not None or parsed.password is not None):
+        raise SetupError('Local setup requires a loopback MONGODB_URI without credentials. Never seed Atlas.')
+    if not (name.endswith('_skeleton') or name.startswith('test_')):
+        raise SetupError('Setup requires a dedicated *_skeleton or test_* MONGODB_DATABASE.')
+    for key in ('SECRET_KEY', 'ADMIN_USERNAME', 'ADMIN_SETUP_TOKEN', 'SKELETON_PASSWORD'):
+        require(key, effective.get(key))
+    try:
+        with socket.create_connection((parsed.hostname, parsed.port or 27017), timeout=2):
+            pass
+    except OSError:
+        raise SetupError('MongoDB is not reachable on loopback. Start MongoDB 8.0.17; see README section 3.') from None
+    # Preserve comments and quote values; a '#' in a private value is not a comment.
+    if not path.exists():
+        path.write_text((ROOT/'.env.example').read_text(encoding='utf-8'), encoding='utf-8')
+    for key, value in values.items():
+        set_key(str(path), key, value or '', quote_mode='always')
     load_config()
     from migrations.run import apply, load_manifest
     from src.maintenance import seed
     from src.persistence import connect
     client, db = connect(os.environ['MONGODB_URI'], os.environ['MONGODB_DATABASE'])
     try:
+        if client.server_info()['version'] != '8.0.17':
+            raise SetupError('MongoDB 8.0.17 is required; select the pinned server before setup.')
         # Guard before schema changes, not only before seeding.
         if not (db.name.endswith('_skeleton') or db.name.startswith('test_')):
             raise ValueError('Setup requires a dedicated *_skeleton or test_* database.')
@@ -68,6 +102,9 @@ def setup(no_install=False):
         print('SEEDED synthetic unit, member, message, event and attendance response.')
         print('START with script/start; sign in as skeleton_member using SKELETON_PASSWORD from .env.')
         print('UNIT /units/'+unit_id)
+        next_python = '.\\.venv\\Scripts\\python.exe' if os.name == 'nt' else '.venv/bin/python'
+        print('SETUP COMPLETE. Next: '+next_python+' script/start')
+        print('EXPECT http://127.0.0.1:5000 and /health returns {"status":"ok"}.')
     finally:
         client.close()
 
@@ -85,9 +122,15 @@ def build():
     files = list((ROOT/'src').rglob('*'))
     files += list((ROOT/'migrations').glob('*.py')) + list((ROOT/'migrations').glob('*.json'))
     files += list((ROOT/'seed').glob('*.json')) + list((ROOT/'script').glob('*'))
-    files += [ROOT/'requirements.lock', ROOT/'.python-version']
+    files += [ROOT/'requirements.lock', ROOT/'.python-version', ROOT/'.env.example',
+              ROOT/'README.md', ROOT/'LICENSE', ROOT/'THIRD-PARTY-NOTICES.md', ROOT/'VERSION']
+    files += list((ROOT/'third_party/licenses').glob('*'))
+    files += [ROOT/'pyproject.toml', ROOT/'requirements.lock.in', ROOT/'.gitignore',
+              ROOT/'CHANGELOG.md', ROOT/'render.yaml']
+    for folder in ('docs', 'tests', 'code', 'tools', '.github'):
+        files += list((ROOT/folder).rglob('*'))
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as archive:
-        for source in sorted(files):
+        for source in sorted(set(files)):
             if not source.is_file() or '__pycache__' in source.parts or source.suffix == '.pyc':
                 continue
             name = str(source.relative_to(ROOT)).replace('\\','/')
@@ -125,5 +168,7 @@ if __name__ == '__main__':
         main()
     except Exception as error:
         # Never print a URI, password, raw driver error or form content.
-        print('COMMAND FAILED: '+type(error).__name__, file=sys.stderr)
+        safe = type(error).__name__ in {'SetupError', 'ConfigurationError'}
+        detail = str(error) if safe else type(error).__name__
+        print('COMMAND FAILED: '+detail, file=sys.stderr)
         raise SystemExit(1) from None

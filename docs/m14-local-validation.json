@@ -1,0 +1,94 @@
+{
+  "operator": "OpenAI Codex assistant; NOT Liam Pheng human verification",
+  "environment": "existing Windows development PC; isolated checkout and dedicated loopback MongoDB",
+  "start_utc": "2026-11-29T23:15:59.680262+00:00",
+  "end_utc": "2026-11-29T23:19:30.515857+00:00",
+  "checks": [
+    {
+      "check": "setup-first",
+      "exit": 0,
+      "seconds": 5.3
+    },
+    {
+      "check": "setup-second",
+      "exit": 0,
+      "seconds": 4.59
+    },
+    {
+      "check": "setup-repeat-no-install",
+      "exit": 0,
+      "seconds": 2.09
+    },
+    {
+      "check": "idempotence-counts-identity-and-private-config",
+      "exit": 0,
+      "collection_counts": {
+        "memberships": 1,
+        "sessions": 0,
+        "login_attempts": 0,
+        "responses": 1,
+        "users": 1,
+        "units": 1,
+        "schema_migrations": 1,
+        "events": 1,
+        "messages": 1
+      }
+    },
+    {
+      "check": "config-all",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "check": "config-src",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "check": "lint",
+      "exit": 0,
+      "seconds": 3.08
+    },
+    {
+      "check": "pytest",
+      "exit": 0,
+      "seconds": 174.83
+    },
+    {
+      "check": "fixture-check",
+      "exit": 0,
+      "seconds": 0.22
+    },
+    {
+      "check": "matrix-check",
+      "exit": 0,
+      "seconds": 0.23
+    },
+    {
+      "check": "build-first",
+      "exit": 0,
+      "seconds": 1.09
+    },
+    {
+      "check": "build-second",
+      "exit": 0,
+      "seconds": 0.86
+    },
+    {
+      "check": "deterministic-build",
+      "exit": 0,
+      "sha256": "80fd49beab8a68751e1fa729c8d63d7070abb575518876cae94a86fabadfaf48"
+    },
+    {
+      "check": "http-smoke",
+      "exit": 0,
+      "seconds": 2.12
+    },
+    {
+      "check": "iteration-http",
+      "exit": 0,
+      "seconds": 10.27
+    }
+  ],
+  "processes_stopped": true
+}

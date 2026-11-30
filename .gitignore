@@ -16,3 +16,16 @@ dist/
 *.egg-info/
 .runtime-app.log
 .runtime-app.pid
+# Private credentials, database files and raw transcripts must stay local.
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.db
+*.sqlite*
+mongo-data/
+*.wt
+WiredTiger*
+journal/
