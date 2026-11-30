@@ -1,13 +1,16 @@
 # Handoff Guide — Accountabilibuddy
 
+> **Published status, 2026-11-29:** v0.9.1 is published at source 9e41d13 and is the final restored Render source. Exact-source CI passed; a timed real-deploy rollback/rebuild and release restoration were executed. See [release execution](m14-release-execution.md) for identifiers/timestamps, the native rollback failure and fallback, and all remaining evidence limits. Earlier draft/planned statements below describe preparation before publication. Outside-machine owner execution remains deliberately omitted.
+
+
 Owner: Liam Pheng. Instructor: Dr. Litman. Prepared 2026-11-29 from the assignment's code/handoff-template.md. Audience: the engineer inheriting the project without access to its original owner. This is a review candidate, not a completed operational transfer.
 
 ## 0. Thirty-second orientation
 
 - **What it is:** Flask/MongoDB web demo for fictional unit messaging, events and attendance intentions.
 - **Who uses it:** course reviewers and demo participants; not operational units or sensitive personnel data.
-- **Status as of November 29, 2026:** incomplete prototype; candidate 0.9.1, not yet committed/tagged/deployed. 1.0.0 is withheld because SRS Must criteria and S2 defects remain unmet.
-- **Deployed at:** https://accountabilibuddy-demo.onrender.com (existing older deployment, not evidence of this draft).
+- **Status as of November 29, 2026:** incomplete prototype; demo prerelease 0.9.1 published and deployed at tag source 9e41d13. 1.0.0 is withheld because SRS Must criteria and S2 defects remain unmet.
+- **Deployed at:** https://accountabilibuddy-demo.onrender.com (now serving v0.9.1; see release-execution record).
 - **Start here:** README.md for the sole script/setup path, docs/architecture.md §0 for implemented boundaries, docs/deployment.md for evidence and publication gates.
 
 ## 1. Day one — get it running (target under 30 minutes, not measured)
@@ -36,7 +39,7 @@ Read the generated SKELETON_PASSWORD privately to sign in as skeleton_member. Co
 | Thing | Where it lives | Currently owned by | Cost | Rotation / transfer step |
 |---|---|---|---|---|
 | Source repository | GitHub lpheng104/Pheng-Capstone2026 | Liam Pheng | Actual billing not reviewed; no paid feature required by this package | Settings → Collaborators for successor access; if transferring ownership, verify links, protection, Actions and Render authorization before removing old access |
-| Deploy target | Render accountabilibuddy-demo; service srv-dbkk7umi0phs73agshig | Liam Pheng; successor not appointed | Last recorded Free plan; November 29 bill unmeasured | Invite successor to workspace and verify least-privilege Logs/Deploy/Environment access; confirm plan/billing privately before removing owner |
+| Deploy target | Render accountabilibuddy-demo; service srv-dbkk7umi0phs73agshig | Liam Pheng; successor not appointed | Free compute observed in Render on November 29; actual bill unmeasured | Invite successor to workspace and verify least-privilege Logs/Deploy/Environment access; confirm plan/billing privately before removing owner |
 | Database | MongoDB Atlas project/cluster shown in Liam Pheng's account, exact names kept private | Liam Pheng; successor not appointed | Current tier/bill unverified; do not assume free | Invite successor, identify cluster/database/backup policy privately, create scoped DB user, test new URI, then revoke old user and unneeded IP entries |
 | SECRET_KEY | Render Environment; separate ignored local .env | Liam Pheng | No model/API usage charge | Generate new private signing value, set/redeploy, confirm old cookies fail and fresh login works; all sessions/cookies may need renewed login |
 | ADMIN_SETUP_TOKEN / ADMIN_USERNAME | Render Environment; separate local .env | Liam Pheng | No separate fee | Rotate bootstrap token and redeploy; keep reserved username unless deliberately changing global-admin identity; token does not reset a registered password |
@@ -59,6 +62,8 @@ No exposed credential has been confirmed by this candidate's scans; see validati
 7. **A green test run can hide missing integration coverage.** Set M11_MONGO_PORT to a loopback disposable server. Four strict xfails document real missing features, not accepted Must criteria.
 8. **A later merge can change the served source.** Existing Render blueprint auto-deploys main after checks. Pin the release SHA with auto-deploys off and record the actual deployed commit.
 9. **Missing .venv still produces poor launcher guidance.** Run `python script/setup` first; DOC-13-01/#54 is a deliberately unclaimed starter fix, not part of this patch.
+
+10. **An old native rollback can fail.** On November 29 Render rejected the old baseline deploy. Use the specific-commit rebuild fallback; identify/timestamp the real source and verify health, then restore the release. See m14-release-execution.md; do not assume a retained build exists.
 
 ## 5. Known defects and deferred work
 
@@ -105,4 +110,4 @@ MIT permits a successor to reuse and modify this small educational application w
 
 LICENSE remains the existing project license; README identifies MIT via SPDX. THIRD-PARTY-NOTICES.md and third_party/licenses preserve all 21 locked Python distribution licenses, including test tools installed by the shared lock. Upstream course-template redistribution permission and institution IP policy have not been verified; Liam Pheng must resolve those with Dr. Litman. Broader license clearance is not asserted.
 
-**Maintainer of record:** Liam Pheng. **Handoff draft date:** 2026-11-29. **Last verified against an outside-machine run of this candidate:** not performed. **Actual ownership transfer:** not performed. Owner review, command explanation and final release notes are pending; see release-checklist.md.
+**Maintainer of record:** Liam Pheng. **Handoff draft date:** 2026-11-29. **Last verified against an outside-machine run of this candidate:** not performed. **Actual ownership transfer:** not performed. Owner review was confirmed on November 29; outside-machine execution and independently human-written notes remain absent; see release-checklist.md.
