@@ -1,0 +1,90 @@
+{
+  "operator": "OpenAI Codex assistant, with Liam Pheng authorization and Render sign-in",
+  "client_date": "2026-11-29",
+  "timezone": "America/Chicago",
+  "release_tag": "v0.9.1",
+  "release_sha": "9e41d13a2abc0b28960b4d5eb4ff47cfbe696303",
+  "baseline_tag": "render-baseline-2026-11-29",
+  "baseline_sha": "8c51504cf5a63d63c29b862b6789a9241bf35796",
+  "baseline_deploy_id": "dep-dbkka2t9fdbs73bir28g",
+  "outside_machine_owner_execution": false,
+  "schema_manifest_changed": false,
+  "database_rewound": false,
+  "phases": [
+    {
+      "phase": "release-deploy",
+      "deploy_id": "dep-dc6dnom1egvs73eq2acg",
+      "source_sha_observed_in_dashboard": "9e41d13a2abc0b28960b4d5eb4ff47cfbe696303",
+      "started_utc": "2026-11-30T02:13:54.008Z",
+      "checks": [
+        {
+          "path": "/health",
+          "status": 200,
+          "body": {
+            "status": "ok"
+          }
+        },
+        {
+          "path": "/login",
+          "status": 200
+        }
+      ],
+      "verified_utc": "2026-11-30T02:15:01.821207+00:00",
+      "wall_clock_seconds_to_public_verification": 67.81
+    },
+    {
+      "phase": "rollback-rebuild",
+      "deploy_id": "dep-dc6dosk9v7es73dihcng",
+      "source_sha_observed_in_dashboard": "8c51504cf5a63d63c29b862b6789a9241bf35796",
+      "started_utc": "2026-11-30T02:15:28.715Z",
+      "checks": [
+        {
+          "path": "/health",
+          "status": 200,
+          "body": {
+            "status": "ok"
+          }
+        },
+        {
+          "path": "/login",
+          "status": 200
+        }
+      ],
+      "verified_utc": "2026-11-30T02:17:27.210669+00:00",
+      "wall_clock_seconds_to_public_verification": 118.5
+    },
+    {
+      "phase": "restore-release",
+      "deploy_id": "dep-dc6dpl0u01pc73c2e5f0",
+      "source_sha_observed_in_dashboard": "9e41d13a2abc0b28960b4d5eb4ff47cfbe696303",
+      "started_utc": "2026-11-30T02:17:56.177Z",
+      "checks": [
+        {
+          "path": "/health",
+          "status": 200,
+          "body": {
+            "status": "ok"
+          }
+        },
+        {
+          "path": "/login",
+          "status": 200
+        }
+      ],
+      "verified_utc": "2026-11-30T02:20:18.656451+00:00",
+      "wall_clock_seconds_to_public_verification": 142.48
+    }
+  ],
+  "native_rollback_attempt": {
+    "started_utc": "2026-11-30T02:15:28.715Z",
+    "target_deploy_id": "dep-dbkka2t9fdbs73bir28g",
+    "result": "UI error: could not roll back to deploy dep-dbkka2t9fdbs73bir28g",
+    "cause": "not provided by the UI; no cause inferred",
+    "fallback_rebuild_started_utc": "2026-11-30T02:16:18.426Z"
+  },
+  "restore_method": "Native rollback to the recent release artifact; restores release source, not Atlas data",
+  "auto_deploy": "Off after specific-commit deployment; dashboard displayed disabled notice",
+  "authenticated_account_chat_read": "not performed by the assistant; no private credentials used",
+  "external_human_visitor": "not reported for this new release",
+  "human_written_notes": "AI-drafted and owner-reviewed; independent human authorship not claimed"
+}

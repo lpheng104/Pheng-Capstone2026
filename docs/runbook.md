@@ -49,7 +49,7 @@ There is no fully verified Atlas backup/restore procedure here. Before migration
 Contact Liam Pheng through repository issues for technical triage; Dr. Litman for course acceptance/scope questions. Provide commit, timestamp, affected fictional workflow, status code and sanitized exception class. Put secrets only in provider private settings, never in issue screenshots. For suspected exposure, revoke/rotate at the provider first and preserve incident evidence privately; changing Git history alone does not revoke a credential. Do not assert an untested recovery succeeded.
 
 
-## 8. Release rollback — numbered operator procedure (NOT rehearsed)
+## 8. Release rollback — numbered operator procedure and execution record
 
 Owner: Liam Pheng. Prepared 2026-11-29. Applies to the public Render service only after an approved candidate has been deployed. Stop when the target deploy/secret/schema compatibility is uncertain. This is a plan, not a transcript or measured rehearsal.
 
@@ -65,3 +65,10 @@ Owner: Liam Pheng. Prepared 2026-11-29. Applies to the public Render service onl
 Not performed. Operator/start/end/elapsed, baseline deploy/tag mapping, release deploy ID and before/after health/read evidence are absent. The task has not changed Render settings, deployed, rolled back, rotated secrets or written Atlas data. Existing hosting is not a rehearsal of this candidate. Complete this record with real observations before checking the release gate.
 
 Sources checked 2026-11-29: [Render rollbacks](https://render.com/docs/rollbacks), including configuration reuse and build retention; [free-service limitations](https://render.com/docs/free). Verify the actual dashboard and current provider terms before the operation.
+
+
+### November 29 actual rehearsal (supersedes the initial “not performed” record)
+
+The old native rollback failed with a provider UI error. Rebuilt the known-good baseline SHA using the documented specific-commit fallback, verified it live, then restored the release via its recent retained artifact. No credential/config changes were reported by the rollback confirmation; no migration or seed was run. Atlas data was not rewound. Authenticated data reads/backup restoration were not tested.
+
+Rollback including failure/fallback and public verification: **118.5 seconds**. Forward restoration and public verification: **142.48 seconds**. Operator: OpenAI Codex assistant, authorized by Liam Pheng, 2026-11-29 CST. Full source/deploy IDs, start/end times, actual error and HTTP results: [execution record](m14-release-execution.md). This is a real hosted rehearsal, not Liam Pheng's outside-machine setup execution.

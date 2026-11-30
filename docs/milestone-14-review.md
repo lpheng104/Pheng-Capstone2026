@@ -1,6 +1,9 @@
 # Milestone 14 review and outstanding approvals
 
-Owner: Liam Pheng. Instructor: Dr. Litman. Prepared November 29, 2026. Review branch: `codex/milestone-14-review` in the isolated `.runtime/m14-review` checkout. No new commit or remote branch push is authorized yet; main remains unchanged.
+> **Published status, 2026-11-29:** v0.9.1 is published at source 9e41d13 and is the final restored Render source. Exact-source CI passed; a timed real-deploy rollback/rebuild and release restoration were executed. See [release execution](m14-release-execution.md) for identifiers/timestamps, the native rollback failure and fallback, and all remaining evidence limits. Earlier draft/planned statements below describe preparation before publication. Outside-machine owner execution remains deliberately omitted.
+
+
+Owner: Liam Pheng. Instructor: Dr. Litman. Prepared November 29, 2026. Review branch: `codex/milestone-14-review` in the isolated `.runtime/m14-review` checkout. Initial preparation was uncommitted; the dated owner approval below authorized publication. Current source/evidence is summarized above and in the execution record.
 
 ## What to review
 

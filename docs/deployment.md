@@ -1,6 +1,9 @@
 # Deployment and reproduction — 0.9.1 review candidate
 
-Owner: Liam Pheng. Instructor: Dr. Litman. Prepared 2026-11-29 (America/Chicago). **Uncommitted draft; not a released or tag-deployed build.**
+> **Published status, 2026-11-29:** v0.9.1 is published at source 9e41d13 and is the final restored Render source. Exact-source CI passed; a timed real-deploy rollback/rebuild and release restoration were executed. See [release execution](m14-release-execution.md) for identifiers/timestamps, the native rollback failure and fallback, and all remaining evidence limits. Earlier draft/planned statements below describe preparation before publication. Outside-machine owner execution remains deliberately omitted.
+
+
+Owner: Liam Pheng. Instructor: Dr. Litman. Prepared 2026-11-29 (America/Chicago). **Published demo release v0.9.1; current execution record linked above. Initial preparation details below retain their dated evidence limits.**
 
 ## 1. Target and configuration
 
@@ -12,7 +15,7 @@ The complete configuration contract is `.env.example`; five startup values are r
 
 ## 2. Required outside-machine run before commit
 
-**Not performed for this candidate.** On November 29 Liam Pheng said he cannot perform a new outside-machine run today. The assignment says: “Nothing generated may be committed until you have executed it end to end in an environment that is not your development machine, and can explain every line.” Local assistant checks, old CI runs and the November 20 owner report do not meet that condition for these changed files. No commit, push, tag, release or deployment of this candidate has been made.
+**Not performed for this candidate.** On November 29 Liam Pheng said he cannot perform a new outside-machine run today. The assignment says: “Nothing generated may be committed until you have executed it end to end in an environment that is not your development machine, and can explain every line.” Local assistant checks, old CI runs and the November 20 owner report do not meet that condition for these changed files. At initial preparation no candidate commit, push, tag, release or deployment had been made. Liam Pheng subsequently approved publication despite the omission; the actual execution record above supersedes that initial status.
 
 A review ZIP can transfer these uncommitted public source files to the alternate PC. It contains no `.git`, `.env`, `.venv`, credentials, database, raw transcript or runtime files. Its SHA-256 and source manifest identify the actual draft; it is not a Git release. Extract it to a new directory, install the pinned prerequisites, and execute the README literally. A future version of the bundle must be reidentified if the files change.
 

@@ -1,5 +1,8 @@
 # Milestone 14 local engineering validation
 
+> **Published status, 2026-11-29:** v0.9.1 is published at source 9e41d13 and is the final restored Render source. Exact-source CI passed; a timed real-deploy rollback/rebuild and release restoration were executed. See [release execution](m14-release-execution.md) for identifiers/timestamps, the native rollback failure and fallback, and all remaining evidence limits. Earlier draft/planned statements below describe preparation before publication. Outside-machine owner execution remains deliberately omitted.
+
+
 Owner: Liam Pheng. Instructor: Dr. Litman. Date: 2026-11-29. Operator: OpenAI Codex assistant. **These are development-PC engineering observations, not Liam Pheng's outside-machine execution, signature, or release approval.**
 
 ## Tested environment and boundaries

@@ -1,6 +1,6 @@
 # Accountabilibuddy
 
-Owner: Liam Pheng · Instructor: Dr. Litman · Release draft: 2026-11-29 · Candidate: 0.9.1 (not yet tagged).
+Owner: Liam Pheng · Instructor: Dr. Litman · Release: 0.9.1 demo prerelease · Updated: 2026-11-29.
 
 ## 1. What it is, audience and non-goals
 
@@ -41,7 +41,7 @@ git clone https://github.com/lpheng104/Pheng-Capstone2026.git
 Set-Location Pheng-Capstone2026
 ```
 
-Expected: clone completes and the shell enters the checkout. After release publication, use `git switch --detach v0.9.1`; that tag does not exist in this uncommitted review draft. For pre-commit outside-machine verification, use the prepared review bundle described in [deployment](docs/deployment.md#2-required-outside-machine-run-before-commit); do not select the deleted Milestone 13 branch.
+Expected: clone completes and the shell enters the checkout. Use `git switch --detach v0.9.1` for the published demo source. The release remains below 1.0.0 because Must criteria and known defects remain incomplete. See [actual deployment and rollback](docs/m14-release-execution.md) and [outside-machine evidence limits](docs/deployment.md#2-required-outside-machine-run-before-commit). Do not select the deleted Milestone 13 branch.
 
 ```powershell
 python script/setup
