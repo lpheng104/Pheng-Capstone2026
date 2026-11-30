@@ -11,6 +11,7 @@ from pymongo import ASCENDING, DESCENDING
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from werkzeug.security import check_password_hash, generate_password_hash
 from src.identity import password_valid, resolve_user
+from src.configuration import cookie_secure, database_settings, require
 from src.persistence import Store, connect, verify_schema
 from src.unit_access import AccessDenied, UnitNotFound
 from src.web import render_unit
@@ -25,20 +26,18 @@ def create_app(config=None, database=None):
         ADMIN_SETUP_TOKEN=os.getenv('ADMIN_SETUP_TOKEN', ''),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE='Lax',
-        SESSION_COOKIE_SECURE=os.getenv('COOKIE_SECURE', 'false').lower() == 'true',
+        SESSION_COOKIE_SECURE=cookie_secure(os.getenv('COOKIE_SECURE', 'false')),
         PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
         MAX_CONTENT_LENGTH=64 * 1024,
     )
     if config:
         app.config.update(config)
     injected_database = database is not None
-    if not app.config['SECRET_KEY']:
-        raise RuntimeError('Set SECRET_KEY in your environment or .env file.')
+    for name in ('SECRET_KEY', 'ADMIN_USERNAME', 'ADMIN_SETUP_TOKEN'):
+        require(name, app.config[name])
     if database is None:
-        uri = os.getenv('MONGODB_URI')
-        if not uri:
-            raise RuntimeError('Set MONGODB_URI in your environment or .env file.')
-        client, database = connect(uri, os.getenv('MONGODB_DATABASE', 'accountabilibuddy'))
+        uri, name = database_settings(os.environ)
+        client, database = connect(uri, name)
         verify_schema(database)
         app.extensions['mongo_client'] = client
     db = database

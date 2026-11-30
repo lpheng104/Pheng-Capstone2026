@@ -37,4 +37,4 @@ def verify_schema(database):
     with timeout(5):
         row = database.schema_migrations.find_one({'_id': manifest['version']})
     if not row or row.get('sha256') != digest:
-        raise RuntimeError('Database schema is not ready. Run script/setup before starting.')
+        raise RuntimeError('Database schema is not ready. See docs/deployment.md; never seed a hosted database.')

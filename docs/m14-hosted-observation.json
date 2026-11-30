@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-11-29T23:16:47.838313+00:00",
+  "observer": "OpenAI Codex assistant, read-only public HTTP",
+  "source_sha": "unknown: live Render dashboard not accessed",
+  "candidate_deployed": false,
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "status": "ok"
+      },
+      "elapsed_seconds": 27.33
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "elapsed_seconds": 0.19
+    }
+  ]
+}
