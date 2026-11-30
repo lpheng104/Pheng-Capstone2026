@@ -41,3 +41,10 @@ This draft does not approve a feature-scope cut or Dr. Litman's acceptance of su
 ## Owner approval and accepted submission omission — 2026-11-29
 
 Liam Pheng stated that he reviewed everything, approved it and confirmed the reviewed materials, and chose to submit without the outside-machine execution. This records his authorization to proceed with the reviewed changes and his acceptance of that submission omission. The outside-machine execution was not performed and remains an unmet assignment condition; Dr. Litman's acceptance is not asserted. No test result, transcript, rehearsal, historical fact, ownership transfer or human authorship is inferred from general approval. The proposed 0.9.1 version and disclosed limits were included in the reviewed package. Hours remain untouched.
+
+
+## Publication progress after approval
+
+The reviewed source was committed as c4a15bf7b8dd5a29d1514aa89884bb8d2361b155 in PR #56. Exact-source push CI [46339014018](https://github.com/lpheng104/Pheng-Capstone2026/actions/runs/46339014018) and PR CI [46339055270](https://github.com/lpheng104/Pheng-Capstone2026/actions/runs/46339055270) passed. Later release-record updates supersede the initial draft's “uncommitted” and “no commit authorized” status, without changing the missing outside-machine evidence.
+
+Liam Pheng signed in to Render on November 29. The dashboard showed the actual current successful deploy dep-dbkka2t9fdbs73bir28g at source 8c51504cf5a63d63c29b862b6789a9241bf35796, on Free compute. That observed baseline is separate from the iteration-1 tag. The migration manifest and migration runner have no diff between that source and this candidate. The baseline will receive a newly created dated rollback-identification tag; this does not claim a historical tag existed.

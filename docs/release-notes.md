@@ -1,4 +1,4 @@
-# Accountabilibuddy 0.9.1 — release-note draft
+# Accountabilibuddy 0.9.1 — owner-reviewed demo prerelease
 
 **AI-drafted and reviewed/approved by Liam Pheng on 2026-11-29. Not independently human-written; this authorship limitation remains disclosed. Prepared for publication as an incomplete demo prerelease.**
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.9.1] — Unreleased (draft prepared 2026-11-29)
+## [0.9.1] — 2026-11-29
 
 ### Added
 - Complete configuration contract, dependency license notices, release checklist, deployment guide and successor handoff (Milestone 14 enabling work).
