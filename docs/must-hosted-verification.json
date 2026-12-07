@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-07T01:49:04.321951+00:00",
+  "recorded_utc": "2026-12-07T02:07:46.757855+00:00",
   "client_date": "2026-12-06",
   "operator": "OpenAI Codex assistant",
   "source_commit": "8a208ddbeab33bfc7b75e1b857e78f41bf08aae1",
@@ -39,6 +39,12 @@
       "test_case_id": "docs/must-hosted-verification.json::visible_markup_checks",
       "level": "hosted visible/manual acceptance",
       "note": "Codex visibly inspected dashboard, unit/messages/events/roster, private group, participants, event confirmation, rank and account forms; payload remained literal text, zero script/handler nodes and no alerts. Engineering inspection, not Liam Pheng personal execution."
+    },
+    "NFR-ACCSS-02-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-hosted-verification.json::keyboard_chrome_manual",
+      "level": "owner-reported manual acceptance",
+      "note": "Liam Pheng reported \u201ceverything worked\u201d after the explicit Chrome at 100% zoom, keyboard-only, five-task and visible-focus checklist. This is owner-reported evidence, not an assistant-observed recording."
     }
   },
   "visible_markup_checks": {
@@ -61,12 +67,37 @@
     "operator": "Codex via visible in-app browser; not a human student-run observation"
   },
   "keyboard_chrome_manual": {
-    "status": "pending",
+    "status": "passed",
+    "tester": "Liam Pheng",
+    "date": "2026-12-06",
+    "evidence_kind": "Owner report after the specific Chrome/100%-zoom/keyboard-only checklist; no independent recording or timing supplied.",
+    "exact_reply": "everything worked",
+    "tasks": {
+      "register": "reported passed",
+      "sign_in": "reported passed",
+      "post_message": "reported passed",
+      "respond_to_event": "reported passed",
+      "sign_out": "reported passed"
+    },
+    "focus_and_order": "Reported successful in response to the checklist asking for visible focus and logical keyboard order.",
     "supplemental_automated_tasks_passed": 5
   },
   "main_unchanged": true,
   "hours_log_unchanged": true,
-  "test_fixture_cleanup": "pending final keyboard observation",
+  "test_fixture_cleanup": {
+    "fixture_removed": true,
+    "removed_counts": {
+      "responses": 626,
+      "group_messages": 1,
+      "group_chats": 1,
+      "messages": 101,
+      "calendars": 1,
+      "memberships": 51,
+      "events": 25,
+      "units": 1,
+      "users": 51
+    }
+  },
   "baseline_preservation": {
     "baseline_records_checked": 26,
     "baseline_original_fields_preserved": true,

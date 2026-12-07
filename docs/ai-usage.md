@@ -120,3 +120,8 @@ After Liam Pheng's approval and Render sign-in, Codex merged PR #56, published t
 ## Actual review-branch deployment — December 6, 2026
 
 After explicit authorization to push/deploy a review branch and privately export the existing Render configuration, Codex published source 8a208dd on codex/must-release-2026-12-06, obtained green exact-source CI, verified a private Atlas export, applied additive migrations 0002/0003 and deployed that exact source. Hosted fictional-data performance and visible markup observations are in [the deployment record](must-deployment-2026-12-06.md). Main and hours remained unchanged. The inventory was explicitly approved by Liam Pheng; personal execution and the outstanding visible Chrome keyboard observation are not inferred from that approval. Private configuration/backup/test credentials are ignored and unpublished.
+
+
+## Final owner-reported keyboard verification
+
+On December 6, Liam Pheng replied “everything worked” to the explicit Chrome/100%-zoom/keyboard-only five-task and visible-focus checklist. Codex recorded that actual owner report, updated the final criterion and removed only the isolated fictional test records. No independent recording, timing, broad source-review approval or personal authorship is inferred. The final matrix records 28/28 Must requirements verified; main and the hours log remain unchanged.

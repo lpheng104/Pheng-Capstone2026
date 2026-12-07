@@ -1,6 +1,6 @@
 # Accountabilibuddy
 
-> Release review: the candidate includes unit-member removal, private named groups, explicit calendars, initial member selection, Army ranks and reporting lines. It requires migrations 0002 and 0003 before startup. Review [the release plan](docs/must-completion-review.md) and [data inventory](docs/data-inventory.md). The review build is now live at the demo URL, pinned to commit 8a208dd from codex/must-release-2026-12-06. Main remains unchanged. See [actual deployment and hosted checks](docs/must-deployment-2026-12-06.md); visible Chrome keyboard verification remains pending.
+> Release review: the candidate includes unit-member removal, private named groups, explicit calendars, initial member selection, Army ranks and reporting lines. It requires migrations 0002 and 0003 before startup. Review [the release plan](docs/must-completion-review.md) and [data inventory](docs/data-inventory.md). The review build is now live at the demo URL, pinned to commit 8a208dd from codex/must-release-2026-12-06. Main remains unchanged. See [actual deployment and hosted checks](docs/must-deployment-2026-12-06.md); the requirement matrix records all 28 Must requirements verified, including Liam Pheng's reported keyboard checklist result. Remaining Should criteria are not claimed complete.
 
 Owner: Liam Pheng · Instructor: Dr. Litman · Release: 0.10.0-rc.1 review build · Updated: 2026-12-06.
 
