@@ -22,4 +22,4 @@ jobs:
           python-version: '3.12'
 
       - name: Run rehearsal pace report
-        run: python3 scripts/pace.py docs/rehearsal-log.csv
+        run: python3 script/pace.py docs/rehearsal-log.csv
