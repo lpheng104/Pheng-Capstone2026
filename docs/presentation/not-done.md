@@ -15,4 +15,3 @@
 - **Why deferred:** Users can ask questions and request responses directly in chat, meeting the current communication needs without a separate structured task or poll.
 - **Estimated effort:** Approximately 2 hours to implement and test.
 
-*These are preliminary estimates and may change during implementation.*
