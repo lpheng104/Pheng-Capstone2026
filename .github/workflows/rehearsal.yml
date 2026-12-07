@@ -1,0 +1,25 @@
+name: Rehearsal Pace Report
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/pace.py'
+      - 'docs/rehearsal-log.csv'
+      - '.github/workflows/rehearsal.yml'
+
+jobs:
+  rehearsal-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run rehearsal pace report
+        run: python3 scripts/pace.py docs/rehearsal-log.csv
