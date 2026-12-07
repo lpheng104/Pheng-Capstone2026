@@ -78,3 +78,8 @@ date,start,end,hours,phase,hat,task,estimate_hours,blocked_hours,notes,ai_assist
 2026-11-24,09:11,12:08,3.00,inception,Release Engineer,Depolyment Reproducibility and Handoff, 3.00,0.00, continued working on Deployment documentation ,true
 2026-11-25,11:54,14:29,2.50,inception,Release Engineer,Depolyment Reproducibility and Handoff, 3.00,0.00, continued working on Deployment documentation ,true
 2026-11-29,18:41,20:20,1.66,inception,Release Engineer,Depolyment Reproducibility and Handoff, 3.00,0.00, finished working on Deployment documentation ,true
+2026-12-02,09:12,11:46,2.50,inception,Release Engineer,Presentation Deck Demo script and rehearsal, 3.00,0.00, began working on slideshow and documentation ,true
+2026-12-02,18:45,19:30,0.75,inception,Release Engineer,Presentation Deck Demo script and rehearsal, 3.00,0.00, continued working on slideshow and documentation ,true
+2026-12-03,07:43,09:12,2.55,inception,Release Engineer,Presentation Deck Demo script and rehearsal, 3.00,0.00, continued working on slideshow and documentation ,true
+2026-12-04,17:32,19:24,2.00,inception,Release Engineer,Presentation Deck Demo script and rehearsal, 3.00,0.00, finished working on slideshow and began 1st rehearsal ,true
+2026-12-05,17:43,21:32,3.80,inception,Release Engineer,Presentation Deck Demo script and rehearsal, 3.00,0.00, finished working on documentation and finished 2nd and 3rd rehearsal ,true
