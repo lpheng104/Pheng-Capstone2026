@@ -1,61 +1,73 @@
-# Run Sheet — 30-Minute Capstone Talk
+# Run Sheet — 30-Minute Accountabilibuddy Talk
 
-Copy this file into your repository as `docs/presentation/run-sheet.md` and fill it in.
-The run sheet is the contract with the clock. Minutes must sum to 30:00 or less.
+**Presenter:** Liam Pheng  
+**Instructor:** Dr. Litman  
+**Total:** 30 minutes, including 3 minutes for questions
 
-## Rules
-- Ten sections. Do not add an eleventh; cut instead.
-- Every section gets a **key line** — the one sentence you must say even if you are behind.
-- Every section gets a **cut-if-behind** marker: `KEEP` (never cut) or `CUT` (first to go).
-- Questions get at least 3:00. If they do not, you have planned to be interrupted.
-
----
-
-## Template
+## Presentation Schedule
 
 | # | Section | Min | Cum | Slides | Key line (say this even if behind) | Behind? |
 |---|---|---:|---:|---|---|---|
-| 1 | Hook + what it is | | | | | KEEP |
-| 2 | Problem + user | | | | | KEEP |
-| 3 | Scope: committed vs. cut | | | | | KEEP |
-| 4 | Architecture picture | | | | | KEEP |
-| 5 | The two decisions that mattered | | | | | CUT one |
-| 6 | Live demo | | | | | KEEP |
-| 7 | Evidence: tests, defects, hours | | | | | KEEP |
-| 8 | What did not get done | | | | | KEEP |
-| 9 | Lessons / next 240 hours | | | | | CUT |
-| 10 | Questions | | | | | KEEP |
-| | **Total** | | | | | |
+| 1 | Hook + what it is | 1.5 | 1:30 | 1–2 | "Accountabilibuddy brings unit communication, scheduling, and attendance reporting into one application." | KEEP |
+| 2 | Problem + user | 2.0 | 3:30 | 3–4 | "Unit leaders need a clear place to communicate plans and see member responses." | KEEP |
+| 3 | Scope: committed vs. cut | 2.0 | 5:30 | 5–6 | "The deployed review version verifies all 28 Must requirements; lower-priority features were deferred." | KEEP |
+| 4 | Architecture picture | 2.5 | 8:00 | 7–8 | "The browser reaches Flask on Render, and the application stores shared data in MongoDB Atlas." | KEEP |
+| 5 | The two decisions that mattered | 3.0 | 11:00 | 9–11 | "Hosted deployment removed dependence on my laptop, but connecting Render and Atlas required careful configuration." | CUT |
+| 6 | Live demo | 7.0 | 18:00 | 12–13 | "I will demonstrate authenticated access, group messaging, event creation, and logout using fictional data." | KEEP |
+| 7 | Evidence: tests, defects, hours | 5.0 | 23:00 | 14–16, 18 | "The review candidate passed 204 tests, met the response-time target, and still has one tracked open defect." | KEEP |
+| 8 | What did not get done | 2.0 | 25:00 | 17 | "Administrator promotion, demotion, and backbrief tasks were deferred because existing workflows meet the current needs." | KEEP |
+| 9 | Lessons / next 240 hours | 2.0 | 27:00 | 19 | "My next priorities are reliable deletion cleanup, automatic chat updates, and the remaining requirements." | CUT |
+| 10 | Questions | 3.0 | 30:00 | 20 | "I welcome questions about the implementation, evidence, and trade-offs." | KEEP |
+| | **Total** | **30.0** | **30:00** | **20 slides** | | |
 
----
+## Timing Notes
 
-## Worked example — PantryPilot (the book's running example; yours will differ)
+- Slide 18 follows slide 16 so hours stay with the evidence.
+- Return to slide 17 for deferred work.
+- Use the actual hours log figures on slide 18.
+- Section 5 includes the hardest-part slide.
+- If behind, shorten section 5 to its key line.
+- Next, shorten section 9 to its key line.
+- Preserve at least three minutes for questions.
+- Do not use demo buffer for extra explanation.
 
-| # | Section | Min | Cum | Slides | Key line | Behind? |
-|---|---|---:|---:|---|---|---|
-| 1 | Hook + what it is | 1.5 | 1:30 | 1–2 | "PantryPilot tells a four-person household what food is about to spoil and what they can cook from it tonight." | KEEP |
-| 2 | Problem + user | 3.0 | 4:30 | 3–5 | "My four roommates threw out $38 of food in one logged month; nobody knew what was in the fridge." | KEEP |
-| 3 | Scope: committed vs. cut | 2.5 | 7:00 | 6–7 | "Twenty-two functional requirements; I committed to fourteen MUSTs and shipped thirteen." | KEEP |
-| 4 | Architecture picture | 3.0 | 10:00 | 8–9 | "Three components: web client, API, SQLite store — plus one outside dependency I do not control." | KEEP |
-| 5 | Two decisions that mattered | 3.0 | 13:00 | 10–12 | "ADR-0003: I cache barcode lookups for 30 days because the free tier is rate-limited." | CUT ADR-0005 |
-| 6 | Live demo | 7.0 | 20:00 | 13 | "Watch it satisfy FR-07, FR-09, and NFR-02 in one pass." | KEEP |
-| 7 | Evidence | 3.5 | 23:30 | 14–16 | "Forty-seven tests, forty-four green, three skipped — and here is why those three are skipped." | KEEP |
-| 8 | What did not get done | 1.5 | 25:00 | 17 | "Shared households across accounts is unbuilt. It needed the auth model I deliberately deferred in Week 5." | KEEP |
-| 9 | Lessons / next 240 hours | 1.5 | 26:30 | 18 | "I under-estimated integration by 40 percent, and my hours log shows exactly where." | CUT |
-| 10 | Questions | 3.5 | 30:00 | 19–20 | — | KEEP |
-| | **Total** | **30.0** | **30:00** | 20 | | |
+## Demo Timing
 
----
+The seven-minute demo allocation includes:
+- 4 minutes 30 seconds of planned actions.
+- 2 minutes 30 seconds for navigation and recovery.
 
-## Rehearsal log format
+Follow docs/presentation/demo-script.md.
+If a step fails twice, switch to the fallback recording.
+Do not troubleshoot on stage.
 
-Record every timed pass in a CSV so the drift is measurable, not remembered.
-Columns: `pass,section,planned_min,actual_min,note`
+## Rehearsal Log
 
-```
-1,Hook,1.5,2.6,explained the name for 40 seconds — cut it
-1,Problem,3.0,4.1,told the whole roommate story; trim to one number
-1,Demo,7.0,11.2,searched for the seeded barcode live — pre-seed it
-```
+Save as docs/presentation/rehearsal-log.csv.
 
-Then run `python3 pace.py your-rehearsal-log.csv` for the per-section drift report.
+Leave actual_min blank until each section has been timed.
+Use a new pass number for every complete rehearsal.
+
+~~~csv
+pass,section,planned_min,actual_min,note
+1,Hook + what it is,1.5,,
+1,Problem + user,2.0,,
+1,Scope: committed vs. cut,2.0,,
+1,Architecture picture,2.5,,
+1,The two decisions that mattered,3.0,,
+1,Live demo,7.0,,
+1,Evidence: tests defects and hours,5.0,,
+1,What did not get done,2.0,,
+1,Lessons / next 240 hours,2.0,,
+1,Questions,3.0,,
+~~~
+
+## References
+
+- docs/requirements.md
+- docs/architecture.md
+- docs/adr/
+- docs/must-deployment-2026-12-06.md
+- docs/defect-log.md
+- docs/hours-log.csv
+- docs/presentation/demo-script.md
