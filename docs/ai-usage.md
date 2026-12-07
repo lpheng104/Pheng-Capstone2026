@@ -115,3 +115,8 @@ Codex is recording Liam Pheng's actual approval and explicit decision to proceed
 ## Actual Milestone 14 publication and rehearsal
 
 After Liam Pheng's approval and Render sign-in, Codex merged PR #56, published the annotated v0.9.1 demo prerelease, deployed the tag's exact SHA, attempted a native baseline rollback (provider UI error), executed the documented specific-commit rebuild fallback and restored the release using its recent artifact. Actual identifiers, times and read-only HTTP evidence are in [release execution](m14-release-execution.md). Main CI on the release source passed with 86 tests/four strict known-defect xfails. These actions supersede earlier no-commit/no-deploy planning statements. No hours, secret rotation, migration, Atlas data mutation or paid resource was added; missing owner outside-machine execution and AI note authorship remain explicit.
+
+
+## Actual review-branch deployment — December 6, 2026
+
+After explicit authorization to push/deploy a review branch and privately export the existing Render configuration, Codex published source 8a208dd on codex/must-release-2026-12-06, obtained green exact-source CI, verified a private Atlas export, applied additive migrations 0002/0003 and deployed that exact source. Hosted fictional-data performance and visible markup observations are in [the deployment record](must-deployment-2026-12-06.md). Main and hours remained unchanged. The inventory was explicitly approved by Liam Pheng; personal execution and the outstanding visible Chrome keyboard observation are not inferred from that approval. Private configuration/backup/test credentials are ignored and unpublished.

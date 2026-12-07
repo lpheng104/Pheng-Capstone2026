@@ -11,7 +11,7 @@ Retire an ID by marking it Withdrawn; do not renumber.
 **Author:** Liam Pheng  **Version:** 1.0  **Date:** <2026-09-09>
 **Status:** Draft <!--| In review | Baselined -->
 
-**Implementation tracking — 2026-12-06 release candidate:** the local review includes the remaining functional Must workflows and expanded quality checks. Publication and final hosted/manual observations are pending. See [release review](must-completion-review.md), [data inventory](data-inventory.md) and [criterion matrix](traceability.csv). Requirement text, priorities and thresholds are retained.
+**Implementation tracking — 2026-12-06 release candidate:** the local review includes the remaining functional Must workflows and expanded quality checks. The review branch is deployed at source 8a208dd; hosted performance and visible markup checks passed. Visible Chrome keyboard verification remains pending. Main is unchanged; see the dated deployment record. See [release review](must-completion-review.md), [data inventory](data-inventory.md) and [criterion matrix](traceability.csv). Requirement text, priorities and thresholds are retained.
 
 ---
 

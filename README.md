@@ -1,8 +1,8 @@
 # Accountabilibuddy
 
-> Release review: the candidate includes unit-member removal, private named groups, explicit calendars, initial member selection, Army ranks and reporting lines. It requires migrations 0002 and 0003 before startup. Review [the release plan](docs/must-completion-review.md) and [data inventory](docs/data-inventory.md). The public demo remains on v0.9.1 until a new deployment is actually recorded; the candidate is not yet published.
+> Release review: the candidate includes unit-member removal, private named groups, explicit calendars, initial member selection, Army ranks and reporting lines. It requires migrations 0002 and 0003 before startup. Review [the release plan](docs/must-completion-review.md) and [data inventory](docs/data-inventory.md). The review build is now live at the demo URL, pinned to commit 8a208dd from codex/must-release-2026-12-06. Main remains unchanged. See [actual deployment and hosted checks](docs/must-deployment-2026-12-06.md); visible Chrome keyboard verification remains pending.
 
-Owner: Liam Pheng · Instructor: Dr. Litman · Release: 0.9.1 demo prerelease · Updated: 2026-11-29.
+Owner: Liam Pheng · Instructor: Dr. Litman · Release: 0.10.0-rc.1 review build · Updated: 2026-12-06.
 
 ## 1. What it is, audience and non-goals
 
