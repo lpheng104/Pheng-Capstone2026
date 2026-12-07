@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - 'script/pace.py'
-      - 'docs/rehearsal-log.csv'
+      - 'docs/presentation/rehearsal-log.csv'
       - '.github/workflows/rehearsal.yml'
 
 jobs:
@@ -22,4 +22,4 @@ jobs:
           python-version: '3.12'
 
       - name: Run rehearsal pace report
-        run: python3 script/pace.py docs/rehearsal-log.csv
+        run: python3 script/pace.py docs/presentation/rehearsal-log.csv
