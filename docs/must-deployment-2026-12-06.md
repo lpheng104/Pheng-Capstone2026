@@ -27,3 +27,7 @@ The helper confirmed the genuinely new fictional signup joined its isolated unit
 The matrix now records **28/28 Must requirements verified**, using the stated mix of automated, hosted, visible engineering inspection and owner-reported manual evidence. This does not claim all 43 requirements are complete: remaining Should requirements remain visible. Main and the hours log are unchanged.
 
 Structured evidence and criterion overrides: [must-hosted-verification.json](must-hosted-verification.json). Earlier local evidence and historical milestone records remain dated and distinct.
+
+## Final CI configuration correction
+
+The final evidence commit exposed an undocumented optional benchmark-only MEASURE_PASSWORD input in the repository-wide configuration scan. Its empty optional declaration was added to .env.example; the application does not read it and Render requires no new setting. The strict drift check now reports zero missing required values and zero undocumented reads. No application behavior or verification threshold was changed.
