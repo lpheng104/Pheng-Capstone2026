@@ -1,0 +1,787 @@
+{
+  "recorded_utc": "2026-12-07T01:37:22.645188+00:00",
+  "client_date": "2026-12-06",
+  "operator": "OpenAI Codex assistant",
+  "scope": "Local engineering evidence; no owner personal execution or hosted completion inferred.",
+  "counts": {
+    "passed": 204,
+    "failed": 0,
+    "skipped": 0,
+    "xfail": 0
+  },
+  "cases": {
+    "test_group_criterion[FR-CHAT-01-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC6]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC5]": "passed",
+    "test_creator_and_global_admin_have_no_implicit_private_message_access": "passed",
+    "test_unit_removal_and_readdition_does_not_restore_old_group_participation": "passed",
+    "test_group_removal_keeps_account_unit_access_and_messages": "passed",
+    "test_private_groups_never_leak_into_each_other_or_legacy_unit_chat": "passed",
+    "test_wrong_unit_chat_id_is_not_a_cross_unit_read_or_write": "passed",
+    "test_invalid_or_empty_selection_creates_no_partial_group[selected0]": "passed",
+    "test_invalid_or_empty_selection_creates_no_partial_group[selected1]": "passed",
+    "test_invalid_or_empty_selection_creates_no_partial_group[selected2]": "passed",
+    "test_duplicate_selected_user_is_added_only_once": "passed",
+    "test_history_paginates_past_one_hundred_without_dropping_stored_messages": "passed",
+    "test_group_names_and_message_markup_are_escaped_and_length_is_enforced": "passed",
+    "test_role_downgrade_revokes_management_without_revoking_selected_participation": "passed",
+    "test_leader_can_create_and_manage_without_implicit_body_access": "passed",
+    "test_written_criterion[FR-ACCT-01-AC1]": "passed",
+    "test_written_criterion[FR-ACCT-01-AC2]": "passed",
+    "test_written_criterion[FR-ACCT-02-AC1]": "passed",
+    "test_written_criterion[FR-ACCT-02-AC2]": "passed",
+    "test_written_criterion[FR-ACCT-04-AC1]": "passed",
+    "test_written_criterion[FR-ACCT-04-AC2]": "passed",
+    "test_written_criterion[FR-ACCT-04-AC3]": "passed",
+    "test_written_criterion[FR-ACCT-04-AC4]": "passed",
+    "test_written_criterion[FR-ACCT-05-AC1]": "passed",
+    "test_written_criterion[FR-ACCT-05-AC2]": "passed",
+    "test_written_criterion[FR-ACCT-06-AC1]": "passed",
+    "test_written_criterion[FR-ACCT-06-AC2]": "passed",
+    "test_written_criterion[FR-UNIT-01-AC1]": "passed",
+    "test_written_criterion[FR-UNIT-01-AC4]": "passed",
+    "test_written_criterion[FR-UNIT-02-AC2]": "passed",
+    "test_written_criterion[FR-UNIT-02-AC3]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC1]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC2]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC3]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC4]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC5]": "passed",
+    "test_written_criterion[FR-CHAT-01-AC1]": "passed",
+    "test_written_criterion[FR-CHAT-04-AC3]": "passed",
+    "test_written_criterion[FR-CHAT-04-AC4]": "passed",
+    "test_written_criterion[FR-CHAT-05-AC1]": "passed",
+    "test_written_criterion[FR-CHAT-05-AC2]": "passed",
+    "test_written_criterion[FR-CHAT-05-AC5]": "passed",
+    "test_written_criterion[FR-CLNDR-01-AC1]": "passed",
+    "test_written_criterion[FR-CLNDR-02-AC2]": "passed",
+    "test_written_criterion[FR-CLNDR-02-AC4]": "passed",
+    "test_written_criterion[FR-CLNDR-02-AC5]": "passed",
+    "test_written_criterion[FR-RANK-01-AC3]": "passed",
+    "test_written_criterion[FR-RANK-02-AC2]": "passed",
+    "test_written_criterion[FR-RANK-05-AC3]": "passed",
+    "test_nfr_sec_02_every_post_missing_or_modified_csrf": "passed",
+    "test_event_date_boundaries[0-False]": "passed",
+    "test_event_date_boundaries[1-True]": "passed",
+    "test_event_date_boundaries[2-False]": "passed",
+    "test_event_date_boundaries[3-False]": "passed",
+    "test_chat_message_size_boundaries": "passed",
+    "test_hostile_markup_is_rendered_as_text": "passed",
+    "test_existing_session_loses_all_unit_access_but_keeps_account_other_unit_and_history": "passed",
+    "test_leader_can_remove_ordinary_member": "passed",
+    "test_owner_is_protected_from_removal[owner]": "passed",
+    "test_owner_is_protected_from_removal[outsider]": "passed",
+    "test_only_owner_can_remove_another_leader": "passed",
+    "test_other_unit_owner_has_no_cross_unit_removal_privilege": "passed",
+    "test_remove_requires_csrf_and_get_never_removes[None]": "passed",
+    "test_remove_requires_csrf_and_get_never_removes[tampered]": "passed",
+    "test_repeat_removal_is_safe_and_does_not_remove_another_membership": "passed",
+    "test_invalid_removal_input_never_writes[]": "passed",
+    "test_invalid_removal_input_never_writes[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]": "passed",
+    "test_every_unit_route_rejects_unauthorized_actor_without_writes[anonymous]": "passed",
+    "test_every_unit_route_rejects_unauthorized_actor_without_writes[outsider]": "passed",
+    "test_every_unit_route_rejects_unauthorized_actor_without_writes[member]": "passed",
+    "test_every_unit_route_rejects_unauthorized_actor_without_writes[leader]": "passed",
+    "test_every_unit_route_rejects_unauthorized_actor_without_writes[owner]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[weak_password]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[duplicate_username]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[administrator_token]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[unknown_member]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[missing_field]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[overlong_field]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[naive_event_time]": "passed",
+    "test_eight_invalid_inputs_are_rejected_with_correction[invalid_attendance]": "passed",
+    "test_new_password_is_a_verified_hash_not_plaintext": "passed",
+    "test_normal_workflows_collect_only_documented_fields": "passed",
+    "test_must_criterion[FR-UNIT-01-AC1]": "passed",
+    "test_must_criterion[FR-UNIT-01-AC2]": "passed",
+    "test_must_criterion[FR-UNIT-01-AC3]": "passed",
+    "test_must_criterion[FR-UNIT-01-AC4]": "passed",
+    "test_must_criterion[FR-UNIT-02-AC1]": "passed",
+    "test_must_criterion[FR-UNIT-02-AC2]": "passed",
+    "test_must_criterion[FR-UNIT-02-AC3]": "passed",
+    "test_must_criterion[FR-CLNDR-01-AC1]": "passed",
+    "test_must_criterion[FR-CLNDR-01-AC2]": "passed",
+    "test_must_criterion[FR-CLNDR-01-AC3]": "passed",
+    "test_must_criterion[FR-CLNDR-01-AC4]": "passed",
+    "test_must_criterion[FR-CLNDR-01-AC5]": "passed",
+    "test_must_criterion[FR-CLNDR-02-AC1]": "passed",
+    "test_must_criterion[FR-CLNDR-02-AC2]": "passed",
+    "test_must_criterion[FR-CLNDR-02-AC3]": "passed",
+    "test_must_criterion[FR-CLNDR-02-AC4]": "passed",
+    "test_must_criterion[FR-CLNDR-02-AC5]": "passed",
+    "test_must_criterion[FR-RANK-01-AC1]": "passed",
+    "test_must_criterion[FR-RANK-01-AC2]": "passed",
+    "test_must_criterion[FR-RANK-01-AC3]": "passed",
+    "test_must_criterion[FR-RANK-01-AC4]": "passed",
+    "test_must_criterion[FR-RANK-01-AC5]": "passed",
+    "test_must_criterion[FR-RANK-01-AC6]": "passed",
+    "test_must_criterion[FR-RANK-02-AC1]": "passed",
+    "test_must_criterion[FR-RANK-02-AC2]": "passed",
+    "test_must_criterion[FR-RANK-02-AC3]": "passed",
+    "test_must_criterion[FR-RANK-02-AC4]": "passed",
+    "test_must_criterion[FR-RANK-02-AC5]": "passed",
+    "test_must_criterion[FR-RANK-02-AC6]": "passed",
+    "test_must_criterion[FR-RANK-05-AC1]": "passed",
+    "test_must_criterion[FR-RANK-05-AC2]": "passed",
+    "test_must_criterion[FR-RANK-05-AC3]": "passed",
+    "test_must_criterion[FR-RANK-05-AC4]": "passed",
+    "test_must_criterion[FR-RANK-05-AC5]": "passed",
+    "test_must_criterion[FR-RANK-05-AC6]": "passed",
+    "test_invalid_initial_roster_leaves_no_partial_unit": "passed",
+    "test_reporting_cycle_and_rank_injection_rejected": "passed",
+    "test_calendar_required_before_creating_event": "passed",
+    "test_calendar_migration_preserves_populated_legacy_database": "passed",
+    "test_real_group_http_persists_messages_and_requires_reinvite_after_unit_readdition": "passed",
+    "test_populated_initial_database_upgrades_without_rewriting_legacy_data": "passed",
+    "test_unversioned_group_data_is_not_adopted_or_erased_implicitly": "passed",
+    "test_group_migration_requires_the_original_manifest_checksum": "passed",
+    "test_changed_applied_group_manifest_is_rejected": "passed",
+    "test_real_migration_ledger_and_validator": "passed",
+    "test_real_unique_username_survives_duplicate_write": "passed",
+    "test_real_message_read_through_store": "passed",
+    "test_member_removal_real_http_and_mongodb_rejects_existing_session": "passed",
+    "test_accounts_csrf_and_revoked_logout": "passed",
+    "test_unit_permissions_chat_and_attendance": "passed",
+    "test_login_throttle_and_weak_password": "passed",
+    "test_demo_setup_reconciles_rotated_local_secret_without_duplicating_fixture": "passed",
+    "test_password_change_ac1_persists_hash_revokes_all_sessions_and_reauthenticates": "passed",
+    "test_password_change_ac2_invalid_password_never_overwrites[weak]": "passed",
+    "test_password_change_ac2_invalid_password_never_overwrites[NOLOWER!]": "passed",
+    "test_password_change_ac2_invalid_password_never_overwrites[noupper!]": "passed",
+    "test_password_change_ac2_invalid_password_never_overwrites[NoSpecial1]": "passed",
+    "test_password_change_ac2_invalid_password_never_overwrites[A!a]": "passed",
+    "test_password_change_ac2_invalid_password_never_overwrites[Aa!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]": "passed",
+    "test_password_change_denies_anonymous_wrong_current_and_csrf": "passed",
+    "test_chat_ac1_ac2_ac5_persists_username_time_and_is_visible_to_members": "passed",
+    "test_chat_ac3_exact_empty_message_error_no_write[]": "passed",
+    "test_chat_ac3_exact_empty_message_error_no_write[   ]": "passed",
+    "test_chat_ac3_exact_empty_message_error_no_write[\\n\\t]": "passed",
+    "test_chat_ac4_authorization_csrf_boundary_and_escaping": "passed",
+    "test_delete_event_ac1_ac2_selection_confirmation_and_persistence": "passed",
+    "test_delete_event_ac3_exact_invalid_event_error[not-an-id]": "passed",
+    "test_delete_event_ac3_exact_invalid_event_error[6b160cf7419be33465e9b4d8]": "passed",
+    "test_delete_event_ac4_ac5_cross_unit_member_and_csrf_denied": "passed",
+    "test_message_window_is_stable_and_does_not_allow_cross_unit_reads": "passed",
+    "test_expired_session_is_denied_even_before_ttl_cleanup": "passed",
+    "test_missing_required_value_names_variable_without_connecting[SECRET_KEY]": "passed",
+    "test_missing_required_value_names_variable_without_connecting[ADMIN_USERNAME]": "passed",
+    "test_missing_required_value_names_variable_without_connecting[ADMIN_SETUP_TOKEN]": "passed",
+    "test_missing_required_value_names_variable_without_connecting[MONGODB_URI]": "passed",
+    "test_missing_required_value_names_variable_without_connecting[MONGODB_DATABASE]": "passed",
+    "test_invalid_database_uri_does_not_echo_credentials": "passed",
+    "test_reject_system_or_invalid_database[admin]": "passed",
+    "test_reject_system_or_invalid_database[local]": "passed",
+    "test_reject_system_or_invalid_database[config]": "passed",
+    "test_reject_system_or_invalid_database[bad name]": "passed",
+    "test_secure_cookie_typo_fails_instead_of_silently_disabling": "passed",
+    "test_injected_fixture_database_does_not_require_network_settings": "passed",
+    "test_setup_rejects_remote_credentials_or_unscoped_database_before_writes[mongodb+srv://private-user:private-password@cluster.invalid-test_m14]": "passed",
+    "test_setup_rejects_remote_credentials_or_unscoped_database_before_writes[mongodb://private-user:private-password@127.0.0.1-test_m14]": "passed",
+    "test_setup_rejects_remote_credentials_or_unscoped_database_before_writes[mongodb://127.0.0.1-shared_demo]": "passed",
+    "test_undocumented_source_read_is_a_failing_release_gate": "passed",
+    "test_password_length_partition[0-False]": "passed",
+    "test_password_length_partition[1-True]": "passed",
+    "test_password_length_partition[2-True]": "passed",
+    "test_password_length_partition[3-False]": "passed",
+    "test_password_character_partition[AA!12345-False]": "passed",
+    "test_password_character_partition[aa!12345-False]": "passed",
+    "test_password_character_partition[Aa012345-False]": "passed",
+    "test_password_character_partition[Aa@12345-True]": "passed",
+    "test_password_character_partition[Aa#12345-True]": "passed",
+    "test_password_character_partition[Aa$12345-True]": "passed",
+    "test_password_character_partition[Aa%12345-True]": "passed"
+  },
+  "criteria": {
+    "FR-UNIT-01-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-01-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-UNIT-01-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-01-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-UNIT-01-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-01-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-UNIT-01-AC4": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-01-AC4]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-UNIT-02-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-02-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-UNIT-02-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-02-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-UNIT-02-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-UNIT-02-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-01-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-01-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-01-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-01-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-01-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-01-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-01-AC4": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-01-AC4]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-01-AC5": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-01-AC5]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-02-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-02-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-02-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-02-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-02-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-02-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-02-AC4": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-02-AC4]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-CLNDR-02-AC5": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-CLNDR-02-AC5]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-01-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-01-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-01-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-01-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-01-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-01-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-01-AC4": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-01-AC4]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-01-AC5": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-01-AC5]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-01-AC6": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-01-AC6]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-02-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-02-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-02-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-02-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-02-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-02-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-02-AC4": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-02-AC4]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-02-AC5": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-02-AC5]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-02-AC6": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-02-AC6]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-05-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-05-AC1]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-05-AC2": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-05-AC2]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-05-AC3": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-05-AC3]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-05-AC4": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-05-AC4]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-05-AC5": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-05-AC5]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "FR-RANK-05-AC6": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_workflows.py::test_must_criterion[FR-RANK-05-AC6]",
+      "level": "acceptance",
+      "note": "December 6 frozen-source release preflight; written criterion passed. Not a hosted/personal-execution claim."
+    },
+    "NFR-REL-01-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-local-verification.json::regression_runs",
+      "level": "local acceptance",
+      "note": "Ten consecutive frozen application/test-source runs passed; 204 tests each, no skips or expected failures."
+    },
+    "NFR-REL-02-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-local-verification.json::database_recovery",
+      "level": "local acceptance",
+      "note": "Owned local MongoDB interruption returned 503; acknowledged event persisted and health recovered within five minutes."
+    },
+    "NFR-SEC-01-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_nonfunctional.py::test_every_unit_route_rejects_unauthorized_actor_without_writes",
+      "level": "local acceptance",
+      "note": "Five actor contexts and every relevant unit route; forbidden requests denied with unchanged records."
+    },
+    "NFR-SEC-03-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-local-verification.json::security_audit",
+      "level": "local acceptance",
+      "note": "Patched hash lock: zero advisory findings; full fetched history/public source secret scan clean; real registration stores a verified hash."
+    },
+    "NFR-ACCSS-01-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-browser-verification.json::axe",
+      "level": "local acceptance",
+      "note": "Chrome axe-core scan: zero serious/critical findings on required desktop/390px pages and added group/rank views."
+    },
+    "NFR-USE-02-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_nonfunctional.py::test_eight_invalid_inputs_are_rejected_with_correction",
+      "level": "local acceptance",
+      "note": "All eight documented invalid-input cases reject writes and show corrective guidance."
+    },
+    "NFR-MAINT-01-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-local-verification.json::regression_runs",
+      "level": "local acceptance",
+      "note": "Fresh pinned local environment; 204 tests, all real MongoDB cases enabled; every run below 60 seconds. Canonical command documented as an operational erratum."
+    },
+    "NFR-PRIV-01-AC1": {
+      "status": "passed",
+      "test_case_id": "tests/acceptance/test_must_nonfunctional.py::test_normal_workflows_collect_only_documented_fields",
+      "level": "local acceptance",
+      "note": "End-to-end collection/field comparison passed. Liam Pheng explicitly approved the declared inventory additions on December 6, 2026."
+    },
+    "NFR-SEC-04-AC1": {
+      "status": "partial",
+      "test_case_id": "docs/must-browser-verification.json::xss",
+      "level": "local acceptance",
+      "note": "Automated escaping/DOM/dialog checks passed on unit and private-group views; visible manual inspection pending."
+    },
+    "NFR-ACCSS-02-AC1": {
+      "status": "partial",
+      "test_case_id": "docs/must-browser-verification.json::keyboard",
+      "level": "local acceptance",
+      "note": "Automated Chrome keyboard flow passed five tasks; visible Chrome/address-bar verification remains pending."
+    },
+    "NFR-PERF-01-AC1": {
+      "status": "not-run",
+      "test_case_id": "code/measure_http.py",
+      "level": "hosted acceptance",
+      "note": "Hosted fictional dataset and exact deployed-source measurement pending."
+    }
+  },
+  "regression_runs": [
+    {
+      "run": 1,
+      "exit_code": 0,
+      "wall_seconds": 29.078
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "wall_seconds": 28.5
+    },
+    {
+      "run": 3,
+      "exit_code": 0,
+      "wall_seconds": 28.969
+    },
+    {
+      "run": 4,
+      "exit_code": 0,
+      "wall_seconds": 28.828
+    },
+    {
+      "run": 5,
+      "exit_code": 0,
+      "wall_seconds": 29.391
+    },
+    {
+      "run": 6,
+      "exit_code": 0,
+      "wall_seconds": 29.078
+    },
+    {
+      "run": 7,
+      "exit_code": 0,
+      "wall_seconds": 29.703
+    },
+    {
+      "run": 8,
+      "exit_code": 0,
+      "wall_seconds": 30.578
+    },
+    {
+      "run": 9,
+      "exit_code": 0,
+      "wall_seconds": 29.688
+    },
+    {
+      "run": 10,
+      "exit_code": 0,
+      "wall_seconds": 28.015
+    }
+  ],
+  "database_recovery": {
+    "event_id": "6b160be55639a2005c2c23f0",
+    "outage_status": 503,
+    "recovered_health": 200,
+    "elapsed_seconds": 3.719,
+    "acknowledged_event_preserved": true,
+    "passed": true
+  },
+  "security_audit": {
+    "dependency_findings": 0,
+    "history_source_secret_findings": 0,
+    "password_hash_test": "passed",
+    "patched_versions": {
+      "dnspython": "2.9.2",
+      "pymongo": "4.18.3",
+      "Werkzeug": "3.1.9"
+    }
+  },
+  "inventory_approval": {
+    "owner": "Liam Pheng",
+    "date": "2026-12-06",
+    "scope": "Proposed inventory and additions; explicit chat approval"
+  },
+  "hash_method": "SHA-256 with CRLF normalized to LF for text sources",
+  "source_hashes": [
+    {
+      "path": "docs/data-inventory.json",
+      "sha256": "ddd6a50282c8b60dbaf2d24c5d055a89940d5b2cc6c92feb85a6ad88ff4697c4"
+    },
+    {
+      "path": "migrations/0001_initial.json",
+      "sha256": "3246a4299e284c8a07a24d2599ec43ae4e613893647266b650baa11e236961fc"
+    },
+    {
+      "path": "migrations/0002_group_chats.json",
+      "sha256": "3d6fa8edd03550dd73b9159a4fdd4be2aac2667aa4e4c20b912d2352ec8fb52b"
+    },
+    {
+      "path": "migrations/0003_command_calendar.json",
+      "sha256": "1291fde3ea3fea4c89473c1f404358b9261ba31b6e671c0201faf8979d46b159"
+    },
+    {
+      "path": "migrations/command_calendar.py",
+      "sha256": "06d4f54b864b8a590a6bdf81b7198b8ac228dd816f5edadfb7c07f15be6cd4c9"
+    },
+    {
+      "path": "migrations/group_chats.py",
+      "sha256": "1f9e8ef9dea4d15374e930042425943e84a1928d34e5b326c7fe3ab558794c41"
+    },
+    {
+      "path": "migrations/run.py",
+      "sha256": "949ed22b4406d02aaaeb3e5ce1eb2af23a3cb001d18698f2a7ffc05bd0f0b785"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "d8ac4f1ac9f1423e7448465358f84b51643ec18d1d6ab45ff95fecd05c3c8d4f"
+    },
+    {
+      "path": "src/__init__.py",
+      "sha256": "0a7e032377b6a9dc136510c899bbca690f937cdb832b452aa26b6dca78bea952"
+    },
+    {
+      "path": "src/app.py",
+      "sha256": "1fae5265b67df92733a7d061c99a48870e7a59dd189b975a31c9ec6145c79f24"
+    },
+    {
+      "path": "src/command_policy.py",
+      "sha256": "e42456f7adb9711c6ba3fa58e9d6035f3c204a64d3e1bc341d673840310643ca"
+    },
+    {
+      "path": "src/configuration.py",
+      "sha256": "95fc492dc22319196ffcde5132fb2511c412367932177e88774ef4704518310e"
+    },
+    {
+      "path": "src/group_chats/__init__.py",
+      "sha256": "1dd99b95a7198b464e6426abef725669cdcefbe695490c3e7973fee5557b8321"
+    },
+    {
+      "path": "src/identity/__init__.py",
+      "sha256": "853882eaf2e6bf3e785ae2e89fc3ad2a7cd745a1c3683d7287fa2197984bcd88"
+    },
+    {
+      "path": "src/maintenance/__init__.py",
+      "sha256": "0b084d2372c6e30247dc5a4b71e53a93c813a52d138ec67c338b7dfb2d8934a6"
+    },
+    {
+      "path": "src/messaging/__init__.py",
+      "sha256": "a6db3f0d68e56353260ab125cff2c750fee225cfbad2ad8fc4fed5bc2442a526"
+    },
+    {
+      "path": "src/must_workflows.py",
+      "sha256": "176c7fb5525bb13b12d56c4432096efeebfb5e86c727758342e6f9582f5bc2b2"
+    },
+    {
+      "path": "src/persistence/__init__.py",
+      "sha256": "596ec6ae22b844d7314fa5bdcbb3c92f9a08fb8579eeb22ac53e2c3fa2e71088"
+    },
+    {
+      "path": "src/scheduling/__init__.py",
+      "sha256": "f1739dd57f5a9bf9ea7aa9643e68c00889ee2b4066b04b7b2fe3c69b31fc6775"
+    },
+    {
+      "path": "src/static/style.css",
+      "sha256": "3e3c55667c2662f9c01d64660e0224919136295f3470b3606cd3c7b6dce8cb33"
+    },
+    {
+      "path": "src/templates/assign_member.html",
+      "sha256": "c0f1c671d5e0ea472f07798454860b0f3468f88899cb46d4b21573c729643f9b"
+    },
+    {
+      "path": "src/templates/auth.html",
+      "sha256": "04d2cbc0522990520f144a2f60c84af5873f145451511a6d4eca52c156504aa1"
+    },
+    {
+      "path": "src/templates/base.html",
+      "sha256": "424540591618cf4cb4fb80eb91e876cbb07df897763855b9770694efeebe6dee"
+    },
+    {
+      "path": "src/templates/dashboard.html",
+      "sha256": "c885e6d61985303e248f7ca8c41cb22c117e0865381a30d06df300fadc99bccb"
+    },
+    {
+      "path": "src/templates/delete_event.html",
+      "sha256": "5ffd7955e63e8b87eb16cbfa9f3dc86e10d71a7fa048f335dc322d43e9da9536"
+    },
+    {
+      "path": "src/templates/error.html",
+      "sha256": "24922ad416121da687af03155dd0e2d05b7c49cd97222f6899b225cddc72a408"
+    },
+    {
+      "path": "src/templates/group_chat.html",
+      "sha256": "45c31c798cbba1c947839a325fe40bad3e4628d3abd46f0bda9dceaf539caa4e"
+    },
+    {
+      "path": "src/templates/group_members.html",
+      "sha256": "56854fb61f5933c22ac0269ccf7fa9816441e32e87721478b79b3cf6d1979a88"
+    },
+    {
+      "path": "src/templates/password.html",
+      "sha256": "de2976c1251d3e58a82877076c8ce415d02b3aa8566abebe6de9731d4502395f"
+    },
+    {
+      "path": "src/templates/unit.html",
+      "sha256": "01b89cf15c5225512a602cfd0941828cb021056273884af5bd58356c4e3ce558"
+    },
+    {
+      "path": "src/unit_access/__init__.py",
+      "sha256": "253d04eb657f6b2762e432fe35e8afb56fe801c4216f8c08cfc955d2cbc79b27"
+    },
+    {
+      "path": "src/web/__init__.py",
+      "sha256": "4540e4faa8eba28e8831bc267ffdf26af6f1174a6bb6abfa1828a26f83626467"
+    },
+    {
+      "path": "tests/acceptance/test_group_chats.py",
+      "sha256": "7a24cbc5b1ad32962ab0c877b25474c794ca0ca9cac5f8842947bfe86941467f"
+    },
+    {
+      "path": "tests/acceptance/test_group_security.py",
+      "sha256": "9615a2a888ef555d8a2bb779b0ebec44d89ea04eefcc6fb87419fc11a80d2202"
+    },
+    {
+      "path": "tests/acceptance/test_m11_criteria.py",
+      "sha256": "a7b13f1ad0d003c97f2e04afa5f20423aa28d1b572a191316be0cca00f6d85c6"
+    },
+    {
+      "path": "tests/acceptance/test_member_removal.py",
+      "sha256": "cf2f584897639b831ef39f79cb58f6e949ae16461d3ac27fbbae399afdd5c9eb"
+    },
+    {
+      "path": "tests/acceptance/test_must_nonfunctional.py",
+      "sha256": "3edbaa172fb569a953859d65b6c696e8aba8e92472df1378cf8678394ac1330b"
+    },
+    {
+      "path": "tests/acceptance/test_must_workflows.py",
+      "sha256": "c6f1a6864120c32750fb84f89f7374e3916409f8229c694b779ca3388e3e6410"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "179b4c04eafd493b9c2d08b4910c9f503d63478317c2d734d127fbb3ba2c3ca3"
+    },
+    {
+      "path": "tests/data/boundary.json",
+      "sha256": "5d4338ebf46c0a1127e5039e992a57adc15ed314648297680a94284d3fc1d9ee"
+    },
+    {
+      "path": "tests/data/generate.py",
+      "sha256": "cd5e0abb60b2fd2481a75ddd38c80b34e363a70aadbfc109754d938d83c074d9"
+    },
+    {
+      "path": "tests/data/happy.json",
+      "sha256": "a26bd38e23cbe4652399563ddabf730be3f8ffd753cefb2e84acd264b729f843"
+    },
+    {
+      "path": "tests/data/hostile.json",
+      "sha256": "a57fd657bb2d805c972486ce8fac2364909e40b06c9b8e654f13a93054b6f481"
+    },
+    {
+      "path": "tests/integration/test_command_calendar_migration.py",
+      "sha256": "dcf53baaf17d9c658a5e7a8896589a6d3758cb7186d2da7d75357080cfaaa2d3"
+    },
+    {
+      "path": "tests/integration/test_group_http.py",
+      "sha256": "1aaf47849e95f5fb95403e3b571a267fed29b6100c1fb7fb633ab0ba0322073a"
+    },
+    {
+      "path": "tests/integration/test_group_migration.py",
+      "sha256": "2baccd7c67bff345b74ffc02088f159ea410ab7d7a9b999044b3b732bbfdc095"
+    },
+    {
+      "path": "tests/integration/test_mongodb_m11.py",
+      "sha256": "39f0b015450d9b20fa6d6eab1b07b4451cae1461f20c1c88d2d04d1bde86bca3"
+    },
+    {
+      "path": "tests/test_app.py",
+      "sha256": "fae32119e6231c2389d89dc5c4b9741ed9c4e1318fc53541af316533aa796153"
+    },
+    {
+      "path": "tests/test_iteration1.py",
+      "sha256": "7ccadf89cb66bd55cf014f62ddf88e598023c0d433e9acc72a8b0aec049e42c0"
+    },
+    {
+      "path": "tests/test_skeleton.py",
+      "sha256": "afd6733f901ff557aa63fe9f1427516660c39e9fb493ba0f7e1a44dce1ce8d69"
+    },
+    {
+      "path": "tests/unit/test_m14_configuration.py",
+      "sha256": "8c7715912027b3a76959d21c81601f1f4eed2ca9d814196d39641e5a4deb54f3"
+    },
+    {
+      "path": "tests/unit/test_m14_contract_checker.py",
+      "sha256": "cafa78f79ee6fba091b8284ccee8a64cf5328dd979211c8e8d83d21cb172e27c"
+    },
+    {
+      "path": "tests/unit/test_password_m11.py",
+      "sha256": "4807bcd8331666993747e694a033aff35fc13a29bb6faa00fcc69b9644e254b8"
+    }
+  ],
+  "local_resources_stopped": true
+}

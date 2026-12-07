@@ -53,6 +53,7 @@ def test_unit_permissions_chat_and_attendance(setup):
     assert outsider.get(base).status_code == 403
     assert post(outsider, base + '/messages', {'body': 'no'}).status_code == 403
     post(owner, base + '/members', {'username': 'soldier'})
+    post(owner, base + '/calendar')
     assert member.get(base).status_code == 200
     post(member, base + '/messages', {'body': '<script>alert(1)</script>'})
     assert b'&lt;script&gt;' in member.get(base).data

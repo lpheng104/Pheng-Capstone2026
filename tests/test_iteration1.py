@@ -1,5 +1,7 @@
 """AI-assisted 2026-11-01; docs/ai-usage.md. Tests map to verbatim SRS criteria."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import secrets
+from conftest import fixture_hash
 
 from bson import ObjectId
 import mongomock
@@ -18,14 +20,20 @@ def world():
     clients = {}
     for username in ['leader', 'member', 'outsider']:
         c = app.test_client()
-        post(c, '/register', {'username': username, 'name': 'Fictional '+username,
-                             'password': 'Original!Pass1', 'setup_token': 'fixture-only'})
-        post(c, '/login', {'username': username, 'password': 'Original!Pass1'})
+        user_id=db.users.insert_one({'username':username,'name':'Fictional '+username,
+                                     'password_hash':fixture_hash('Original!Pass1')}).inserted_id
+        c.get('/login')
+        token=secrets.token_urlsafe(32)
+        db.sessions.insert_one({'token':token,'user_id':user_id,
+                                'expires_at':datetime.now(timezone.utc)+timedelta(hours=8)})
+        with c.session_transaction() as session:
+            session['auth_token']=token
         clients[username] = c
     post(clients['leader'], '/units', {'name': 'Iteration Squad', 'echelon': 'Squad'})
     unit = db.units.find_one()
     base = '/units/'+str(unit['_id'])
     post(clients['leader'], base+'/members', {'username': 'member'})
+    post(clients['leader'], base+'/calendar')
     return app, db, clients, base
 
 
@@ -90,6 +98,7 @@ def test_password_change_denies_anonymous_wrong_current_and_csrf(world):
 def test_chat_ac1_ac2_ac5_persists_username_time_and_is_visible_to_members(world):
     _, db, clients, base = world
     before = datetime.now(timezone.utc)
+    before = before.replace(microsecond=(before.microsecond//1000)*1000)  # MongoDB stores milliseconds.
     post(clients['member'], base+'/messages', {'body': 'Meet at Demo Field at 0600.'})
     row = db.messages.find_one()
     assert row['body'] == 'Meet at Demo Field at 0600.'

@@ -1,0 +1,213 @@
+{
+  "version": "0003",
+  "collections": [
+    {
+      "name": "calendars",
+      "owner": "C5",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "additionalProperties": false,
+          "required": [
+            "_id",
+            "unit_id",
+            "created_by",
+            "created_at"
+          ],
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "unit_id": {
+              "bsonType": "objectId"
+            },
+            "created_by": {
+              "bsonType": "objectId"
+            },
+            "created_at": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "name": "unique_calendar_per_unit"
+        }
+      ]
+    }
+  ],
+  "update_collections": [
+    {
+      "name": "memberships",
+      "owner": "C3",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "_id",
+            "unit_id",
+            "user_id",
+            "role",
+            "rank"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "unit_id": {
+              "bsonType": "objectId"
+            },
+            "user_id": {
+              "bsonType": "objectId"
+            },
+            "role": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 10,
+              "enum": [
+                "owner",
+                "leader",
+                "member"
+              ]
+            },
+            "rank": {
+              "bsonType": "string",
+              "minLength": 0,
+              "maxLength": 30
+            },
+            "supervisor_id": {
+              "bsonType": "objectId"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ],
+            [
+              "user_id",
+              1
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "keys": [
+            [
+              "user_id",
+              1
+            ]
+          ]
+        },
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "partialFilterExpression": {
+            "role": "owner"
+          },
+          "name": "one_owner_per_unit"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "owner": "C5",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "_id",
+            "unit_id",
+            "title",
+            "starts_at",
+            "location",
+            "uniform",
+            "details",
+            "created_by"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "unit_id": {
+              "bsonType": "objectId"
+            },
+            "title": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "starts_at": {
+              "bsonType": "date"
+            },
+            "location": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "uniform": {
+              "bsonType": "string",
+              "minLength": 0,
+              "maxLength": 100
+            },
+            "details": {
+              "bsonType": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "created_by": {
+              "bsonType": "objectId"
+            },
+            "calendar_id": {
+              "bsonType": "objectId"
+            },
+            "audience_membership_ids": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "objectId"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ],
+            [
+              "starts_at",
+              1
+            ],
+            [
+              "_id",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

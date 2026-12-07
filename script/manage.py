@@ -98,6 +98,10 @@ def setup(no_install=False):
             raise ValueError('Setup requires a dedicated *_skeleton or test_* database.')
         manifest, digest = load_manifest()
         print(apply(db, manifest, digest))
+        from migrations.group_chats import apply as apply_groups
+        print(apply_groups(db))
+        from migrations.command_calendar import apply as apply_commands
+        print(apply_commands(db))
         unit_id = seed(db, os.environ['SKELETON_PASSWORD'])
         print('SEEDED synthetic unit, member, message, event and attendance response.')
         print('START with script/start; sign in as skeleton_member using SKELETON_PASSWORD from .env.')

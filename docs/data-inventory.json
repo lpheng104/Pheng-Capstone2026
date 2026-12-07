@@ -1,0 +1,14 @@
+{
+  "users": ["_id", "username", "name", "password_hash"],
+  "units": ["_id", "name", "echelon", "created_by"],
+  "memberships": ["_id", "unit_id", "user_id", "role", "rank", "supervisor_id"],
+  "messages": ["_id", "unit_id", "author_id", "author", "body", "created_at"],
+  "events": ["_id", "unit_id", "title", "starts_at", "location", "uniform", "details", "created_by", "calendar_id", "audience_membership_ids"],
+  "responses": ["_id", "event_id", "user_id", "status"],
+  "sessions": ["_id", "token", "user_id", "expires_at"],
+  "login_attempts": ["_id", "count", "expires_at"],
+  "group_chats": ["_id", "unit_id", "name", "name_key", "membership_ids", "created_by", "created_at"],
+  "group_messages": ["_id", "unit_id", "chat_id", "author_id", "author", "body", "created_at"],
+  "calendars": ["_id", "unit_id", "created_by", "created_at"],
+  "schema_migrations": ["_id", "sha256", "applied_at"]
+}

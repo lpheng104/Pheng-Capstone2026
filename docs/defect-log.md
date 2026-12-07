@@ -60,7 +60,7 @@ Status “fixed in draft” means reproduced red before the patch and green in t
 - **Actual before patch:** Roster offers add/edit but no removal flow; normal owners cannot revoke membership.
 - **Severity:** S2 — transferred users may retain access until membership is corrected outside the UI.
 - **Priority:** P1 — implement server-authorized removal first, with replay and nonmember denial tests.
-- **Status / disposition:** Open; strict expected failure with reproducible baseline symptom.
+- **Status / disposition:** Fixed in the uncommitted member-removal review candidate; not merged or deployed. All five FR-UNIT-03 criteria plus security/real HTTP-MongoDB checks passed; see member-removal-review.md. Historical baseline symptom is retained above.
 - **Regression:** `tests/acceptance/test_m11_criteria.py::test_written_criterion[FR-UNIT-03-AC1]`.
 
 ## DEF-M11-06 — No separate named group-chat creation
@@ -71,7 +71,7 @@ Status “fixed in draft” means reproduced red before the patch and green in t
 - **Actual before patch:** Only a single unit-wide chat exists; there is no group-chat creation path.
 - **Severity:** S2 — core channel separation is unavailable; sensitive subgroup discussion cannot safely use unit-wide chat.
 - **Priority:** P1 — after member removal, design group authorization before exposing subgroup content.
-- **Status / disposition:** Open; strict expected failure with reproducible baseline symptom.
+- **Status / disposition:** Fixed in the uncommitted named-group review candidate; all five FR-CHAT-01 criteria plus participant, message/history, isolation and real HTTP/MongoDB tests passed. Not merged/deployed. See group-chat-review.md; historical reproduction above is retained.
 - **Regression:** `tests/acceptance/test_m11_criteria.py::test_written_criterion[FR-CHAT-01-AC1]`.
 
 ## DEF-M11-07 — No distinct calendar creation workflow

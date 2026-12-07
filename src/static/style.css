@@ -4,3 +4,6 @@
 header a{color:#d7f4e9}
 :focus-visible{outline:3px solid #9b4c00;outline-offset:4px}
 header :focus-visible{outline-color:#ffdb91}
+.participant-options{border:1px solid #b7c8bc;border-radius:6px;padding:12px;max-height:260px;overflow:auto;min-width:0}
+.participant-options label{display:flex;align-items:flex-start;gap:10px;overflow-wrap:anywhere}
+.participant-options input[type=checkbox]{width:auto;flex-shrink:0;margin:3px 0 0}

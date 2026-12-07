@@ -41,7 +41,7 @@ def generate():
         rows.append(f'| {name} | {version} | {license_id} | '+', '.join(links)+' |')
     header = '''# Third-party notices — Accountabilibuddy
 
-Generated from the exact requirements.lock distributions on 2026-11-29. Includes runtime and development dependencies because this lock installs both. These copied texts preserve upstream copyright and license notices; project MIT licensing does not replace them.
+Generated from the exact requirements.lock distributions on 2026-12-06. Includes runtime and development dependencies because this lock installs both. These copied texts preserve upstream copyright and license notices; project MIT licensing does not replace them.
 
 Regenerate after installing the lock: `.venv/bin/python code/license_inventory.py` (Windows: `.\\.venv\\Scripts\\python.exe code/license_inventory.py`). This verifies every installed version against the lock and fails if a distribution has no notice. License identifiers below are transcribed from distribution metadata/texts; the full texts are authoritative.
 
@@ -60,7 +60,7 @@ Regenerate after installing the lock: `.venv/bin/python code/license_inventory.p
 
 MongoDB Server 8.0.17 is a separately installed prerequisite (SSPL-1.0), not a bundled executable. Atlas and Render are hosted services subject to their own terms; the project MIT license grants no service or data rights. Python (PSF), Git (GPL-2.0), GitHub CLI (MIT), and Gitleaks 8.30.1 (MIT) are separately obtained tools and are not bundled in the application ZIP. Gitleaks is checksum-verified by script/audit.py. Review their notices if redistributing their binaries. Python package licenses above do not license the MongoDB server.
 
-The assignment supplied code/check_config.py, code/handoff-template.md and code/release-checklist.md for course reuse, from [Dr. Litman's starter repository](https://github.com/litman-books/capstone-project-code/tree/main/14-deployment-reproducibility-and-the-handoff/code). Their provenance is retained. The upstream repository license endpoint returned 404 on 2026-11-29; no SPDX license is asserted for that material. Liam Pheng must confirm broader redistribution permission with Dr. Litman before treating these course templates as generally MIT-licensed. The project LICENSE does not relabel them.
+The assignment supplied code/check_config.py, code/handoff-template.md and code/release-checklist.md for course reuse, from [Dr. Litman's starter repository](https://github.com/litman-books/capstone-project-code/tree/main/14-deployment-reproducibility-and-the-handoff/code). Their provenance is retained. The upstream repository license endpoint returned 404 on 2026-12-06; no SPDX license is asserted for that material. Liam Pheng must confirm broader redistribution permission with Dr. Litman before treating these course templates as generally MIT-licensed. The project LICENSE does not relabel them.
 '''
     (ROOT/'THIRD-PARTY-NOTICES.md').write_text(header+'\n'.join(rows)+'\n'+footer, encoding='utf-8')
     print(f'LICENSE INVENTORY: {len(rows)} pinned distributions; full notices copied.')

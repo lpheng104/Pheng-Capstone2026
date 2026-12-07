@@ -9,15 +9,14 @@ from conftest import submit
 
 
 FIXED = {
+    'FR-UNIT-03-AC1': 'DEF-M11-05', 'FR-UNIT-03-AC2': 'DEF-M11-05',
+    'FR-UNIT-03-AC3': 'DEF-M11-05', 'FR-UNIT-03-AC4': 'DEF-M11-05',
+    'FR-UNIT-03-AC5': 'DEF-M11-05',
     'FR-ACCT-01-AC2': 'DEF-M11-01', 'FR-ACCT-06-AC2': 'DEF-M11-01',
     'FR-ACCT-02-AC2': 'DEF-M11-02', 'FR-UNIT-01-AC4': 'DEF-M11-03',
     'FR-UNIT-02-AC3': 'DEF-M11-04', 'FR-CLNDR-02-AC4': 'DEF-M11-08',
 }
-KNOWN = {
-    'FR-UNIT-03-AC1': 'DEF-M11-05',
-    'FR-CHAT-01-AC1': 'DEF-M11-06', 'FR-CLNDR-01-AC1': 'DEF-M11-07',
-    'FR-RANK-02-AC2': 'DEF-M11-09',
-}
+KNOWN = {}
 
 
 class KnownGap(AssertionError):
@@ -43,7 +42,8 @@ CASES = [
     'FR-ACCT-04-AC1', 'FR-ACCT-04-AC2', 'FR-ACCT-04-AC3', 'FR-ACCT-04-AC4',
     'FR-ACCT-05-AC1', 'FR-ACCT-05-AC2', 'FR-ACCT-06-AC1', 'FR-ACCT-06-AC2',
     'FR-UNIT-01-AC1', 'FR-UNIT-01-AC4', 'FR-UNIT-02-AC2', 'FR-UNIT-02-AC3',
-    'FR-UNIT-03-AC1', 'FR-CHAT-01-AC1', 'FR-CHAT-04-AC3', 'FR-CHAT-04-AC4',
+    'FR-UNIT-03-AC1', 'FR-UNIT-03-AC2', 'FR-UNIT-03-AC3', 'FR-UNIT-03-AC4',
+    'FR-UNIT-03-AC5', 'FR-CHAT-01-AC1', 'FR-CHAT-04-AC3', 'FR-CHAT-04-AC4',
     'FR-CHAT-05-AC1', 'FR-CHAT-05-AC2', 'FR-CHAT-05-AC5',
     'FR-CLNDR-01-AC1', 'FR-CLNDR-02-AC2', 'FR-CLNDR-02-AC4',
     'FR-CLNDR-02-AC5', 'FR-RANK-01-AC3', 'FR-RANK-02-AC2', 'FR-RANK-05-AC3',
@@ -113,10 +113,29 @@ def test_written_criterion(qa, fictional_data, case):
             assert db.memberships.count_documents({'unit_id':unit}) == 2
             expected_text(owner.get(base), b'Invalid user, add user request cancelled', b'That user must register first.')
     elif requirement == 'FR-UNIT-03':
-        missing_control(app, owner.get(base), b'Remove member', ('remove_member', 'remove_user'))
+        endpoint = base+'/members/remove'
+        if ac == 'AC1':
+            page = owner.get(base)
+            assert b'Remove member' in page.data and endpoint.encode() in page.data
+        elif ac == 'AC2':
+            assert submit(owner, endpoint, username='qa_member').status_code == 302
+            assert not db.memberships.find_one({'unit_id': unit, 'user_id': people['member']})
+            assert member.get(base).status_code == 403
+            assert submit(member, base+'/messages', body='removed').status_code == 403
+        elif ac in ('AC3', 'AC4'):
+            username = 'qa_outsider' if ac == 'AC3' else 'qa_not_registered'
+            assert submit(owner, endpoint, username=username).status_code == 302
+            wanted = (b'User is not a member of this unit, remove user request cancelled.'
+                      if ac == 'AC3' else b'Invalid user, remove user request cancelled.')
+            assert wanted in owner.get(base).data
+            assert db.memberships.count_documents({'unit_id': unit}) == 2
+        else:
+            assert submit(member, endpoint, username='qa_owner').status_code == 403
+            assert db.memberships.count_documents({'unit_id': unit}) == 2
     elif requirement == 'FR-CHAT-01':
         missing_control(app, owner.get(base), b'Create group chat', ('create_chat', 'create_group'))
     elif requirement == 'FR-CLNDR-01':
+        db.calendars.delete_many({'unit_id':unit})
         missing_control(app, owner.get(base), b'Add calendar', ('add_calendar', 'create_calendar'))
     elif requirement == 'FR-CHAT-04':
         client = member if ac == 'AC3' else outsider
@@ -169,7 +188,8 @@ def test_written_criterion(qa, fictional_data, case):
 def test_nfr_sec_02_every_post_missing_or_modified_csrf(qa):
     app, db, clients, people, unit, _ = qa
     owner = clients['owner']
-    ids = {'<unit_id>':str(unit), '<user_id>':str(people['member']), '<event_id>':str(ObjectId())}
+    ids = {'<unit_id>':str(unit), '<user_id>':str(people['member']),
+           '<event_id>':str(ObjectId()), '<chat_id>':str(ObjectId()), '<kind>':'role'}
     paths = []
     for rule in app.url_map.iter_rules():
         if 'POST' in rule.methods:

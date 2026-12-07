@@ -27,7 +27,7 @@ class Store:
 def connect(uri, name):
     client = MongoClient(uri, serverSelectionTimeoutMS=2000,
                          connectTimeoutMS=2000, timeoutMS=5000,
-                         retryReads=False, retryWrites=False, tz_aware=True)
+                         retryReads=False, retryWrites=False, tz_aware=True, w='majority', journal=True)
     return client, client[name]
 
 
@@ -38,3 +38,8 @@ def verify_schema(database):
         row = database.schema_migrations.find_one({'_id': manifest['version']})
     if not row or row.get('sha256') != digest:
         raise RuntimeError('Database schema is not ready. See docs/deployment.md; never seed a hosted database.')
+    from migrations.group_chats import verify as verify_groups
+    with timeout(5):
+        verify_groups(database)
+        from migrations.command_calendar import verify as verify_commands
+        verify_commands(database)
