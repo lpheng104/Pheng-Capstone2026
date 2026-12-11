@@ -2,6 +2,11 @@
 
 **Owner:** Liam Pheng · **Policy set:** <2026-08-30> · **Last entry:** 2026-11-22
 
+##Integrity Statement
+This repository is my own work. I wrote or directly supervised, reviewed, and understand every line in it, and I can explain any part of it on request. All assistance I received - from AI tools, documentation, tutorials, libraries, classmates, or anyone else - is disclosed in docs/ai-usage.md. Third-party code and content are attriguted and used within their licenses. No requirement, test result, measurement, or log entry in this repository is fabricated.
+
+Liam Pheng, 10December2026
+
 ## Policy
 
 **Spine rule.** The human stays in the loop where the judgment lives. AI accelerates;
