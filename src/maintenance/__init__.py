@@ -20,6 +20,8 @@ def seed(database, password):
     database.memberships.update_one({'unit_id': unit['_id'], 'user_id': user['_id']},
         {'$setOnInsert': {'role': 'owner', 'rank': 'DEMO'}}, upsert=True)
     now = datetime.now(timezone.utc)
+    if database.schema_migrations.find_one({'_id':'0003'}):
+        database.calendars.update_one({'unit_id':unit['_id']},{'$setOnInsert':{'created_by':user['_id'],'created_at':now}},upsert=True)
     database.messages.update_one({'unit_id': unit['_id'], 'body': 'Skeleton database row'},
         {'$setOnInsert': {'author_id': user['_id'], 'author': user['name'],
                           'created_at': now}}, upsert=True)

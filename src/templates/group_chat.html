@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('unit_page', unit_id=unit._id) }}">← {{ unit.name }}</a>
+<h1>{{ chat.name }}</h1>
+<p class="muted">Only current participants can read and send messages. Refresh to see new messages.</p>
+{% if member.role in ['owner','leader'] %}<p><a href="{{ url_for('manage_group_members',unit_id=unit._id,chat_id=chat._id) }}">Manage participants</a></p>{% endif %}
+<section class="card"><h2>Chat history</h2>
+{% if older %}<a href="{{ url_for('group_chat_page',unit_id=unit._id,chat_id=chat._id,before=older) }}">Older messages</a>{% endif %}
+<p><a href="{{ url_for('group_chat_page',unit_id=unit._id,chat_id=chat._id) }}">Latest messages / refresh</a></p>
+{% for message in messages %}<article class="message"><strong>@{{ message.author }}</strong><small>{{ message.created_at.strftime('%b %d, %Y %H:%M UTC') }}</small><p class="preserve">{{ message.body }}</p></article>{% else %}<p>No messages yet.</p>{% endfor %}
+</section>
+<section class="card"><h2>Send a message</h2><form method="post" action="{{ url_for('send_group_message',unit_id=unit._id,chat_id=chat._id) }}">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Message<textarea name="body" required maxlength="2000" rows="3"></textarea></label><button class="primary">Send message</button>
+</form></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('unit_page',unit_id=unit._id) }}">Back to unit</a>
+<h1>Assign user {{ kind }}</h1>
+<section class="card">
+<form method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Registered username<input name="username" required maxlength="32" value="{{ user.username if user else '' }}" autocomplete="off"></label>
+{% if target %}
+<p>Current {{ kind }}: {{ target[kind] or 'Unassigned' }}</p>
+<label>Available {{ 'military ranks' if kind == 'rank' else 'roles' }}
+<select name="value" required>
+{% for value in (ranks if kind == 'rank' else ['member','leader']) %}<option value="{{ value }}" {% if target[kind] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+</select></label>
+<button>Assign {{ kind }}</button>
+{% else %}<button>Find member</button>{% endif %}
+</form>
+</section>
+{% endblock %}

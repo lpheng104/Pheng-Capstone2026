@@ -25,6 +25,7 @@ def authorized_unit(store, unit_id, user_id):
 def roster(store, unit_id, user_id):
     unit, member = authorized_unit(store, unit_id, user_id)
     members = store.many('memberships', {'unit_id': unit['_id']})
+    users = {row['_id']: row for row in store.many('users', {'_id': {'$in': [m['user_id'] for m in members]}})}
     for row in members:
-        row['user'] = store.one('users', {'_id': row['user_id']})
+        row['user'] = users.get(row['user_id'], {'name': 'Unavailable account', 'username': 'unavailable'})
     return unit, member, members

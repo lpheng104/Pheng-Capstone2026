@@ -11,6 +11,8 @@ Retire an ID by marking it Withdrawn; do not renumber.
 **Author:** Liam Pheng  **Version:** 1.0  **Date:** <2026-09-09>
 **Status:** Draft <!--| In review | Baselined -->
 
+**Implementation tracking — 2026-12-06 release candidate:** the local review includes the remaining functional Must workflows and expanded quality checks. The review branch is deployed at source 8a208dd; hosted performance and visible markup checks passed. Liam Pheng reported the visible Chrome keyboard checklist successful; the matrix now records 28/28 Must requirements verified with evidence types disclosed. Main is unchanged; see the dated deployment record. See [release review](must-completion-review.md), [data inventory](data-inventory.md) and [criterion matrix](traceability.csv). Requirement text, priorities and thresholds are retained.
+
 ---
 
 ## 1. Purpose and Scope
@@ -472,7 +474,7 @@ These are prohibitions: a single successful prohibited action fails the requirem
 |---|---|---|---|---|---|
 | NFR-SEC-01 | Must | Unauthorized unit reads/writes | 0 successful requests | Anonymous, authenticated non-member, member, leader, and owner exercise every unit-scoped route | Run the role-permission pytest cases; every disallowed request must be 302, 403, or 404 and create no record. |
 | NFR-SEC-02 | Must | Accepted state-changing requests lacking a valid CSRF token | 0 | Every POST route is called once with no token and once with a modified token | Parameterized Flask-client test must return 400 for every request and show no database change. |
-| NFR-SEC-03 | Must | Committed secrets or plaintext passwords | 0 findings | Git-tracked files plus one newly registered test user | Run `git grep` for configured secret patterns and inspect the user document; run `pip-audit -r implementation/requirements.txt`; record zero secrets/plaintext credentials and resolve any known high/critical vulnerability before release. |
+| NFR-SEC-03 | Must | Committed secrets or plaintext passwords | 0 findings | Git-tracked files plus one newly registered test user | Run `git grep` for configured secret patterns and inspect the user document; run `pip-audit -r requirements.lock`; record zero secrets/plaintext credentials and resolve any known high/critical vulnerability before release. |
 | NFR-SEC-04 | Must | Executable markup from user-controlled message/name fields | 0 executions | Submit `<script>alert(1)</script>` in every displayed text field | Automated response assertions require escaped markup; manually open each affected view and confirm no alert or injected element. |
 
 ### 6.4 Privacy
@@ -500,7 +502,7 @@ These are prohibitions: a single successful prohibited action fails the requirem
 
 | ID | Priority | Metric | Threshold | Condition | Method |
 |---|---|---|---|---|---|
-| NFR-MAINT-01 | Must | Automated regression status and runtime | 100% pass in ≤ 60 s | Fresh virtual environment on the course-development laptop | Install pinned files and run `python -m pytest implementation/tests -q`; record count, time, and exit code. |
+| NFR-MAINT-01 | Must | Automated regression status and runtime | 100% pass in ≤ 60 s | Fresh virtual environment on the course-development laptop | Install pinned files and run `python -m pytest -q`; record count, time, and exit code. |
 | NFR-MAINT-02 | Should | Traceability validation findings | 0 | Every requirements change before merge | Run `python code/check-traceability.py`; it must exit 0 with no missing IDs, blanks, duplicates, or unknown requirement references. |
 
 ### 6.8 Portability
@@ -508,6 +510,10 @@ These are prohibitions: a single successful prohibited action fails the requirem
 | ID | Priority | Metric | Threshold | Condition | Method |
 |---|---|---|---|---|---|
 | NFR-PORT-01 | Should | Successful supported-environment smoke tests | 2 of 2 environments | Windows 11 local Python 3.12 and Render Linux using the same dependency pins | In each environment register/login, create a unit/event, and record attendance |
+
+Operational command errata (December 6): security audit and regression commands now name the repository's canonical lock and tests rather than the retired implementation/ paths. Required observations and thresholds are unchanged.
+
+The application-field inventory referenced by NFR-PRIV-01 is [data-inventory.md](data-inventory.md) with an exact [JSON allowlist](data-inventory.json). Liam Pheng approved the inventory additions on December 6, 2026; the verification record identifies the actual comparison.
 
 ## 7. Out of Scope (the Won't-Have List)
 
@@ -573,7 +579,7 @@ with one line of reasoning. A short list here means you have not thought hard en
 | ID | Dependency and pinned plan/version | Failure mode | Fallback |
 |---|---|---|---|
 | DEP-01 | Python 3.12+ and Flask 3.1.3 | Runtime/package incompatibility or security advisory | Stay on the last tested Python 3.12 patch and upgrade the pin on a branch after the regression suite passes. |
-| DEP-02 | MongoDB Atlas compatible with PyMongo 4.18.1 | Cluster unreachable, quota exhausted, terms/tier changes, or data loss | Use local MongoDB for development/demo, export a sanitized backup, and show a recorded fallback demo. |
+| DEP-02 | MongoDB Atlas compatible with PyMongo 4.18.3 | Cluster unreachable, quota exhausted, terms/tier changes, or data loss | Use local MongoDB for development/demo, export a sanitized backup, and show a recorded fallback demo. |
 | DEP-03 | Render Python service using Gunicorn 23.0.0 | Deploy/build failure, sleeping service, outage, or free-tier removal | Run Gunicorn locally, retain documented build commands, and use the fallback recording. |
 | DEP-04 | python-dotenv 1.2.3 | Local environment variables fail to load | Set environment variables directly in PowerShell/hosting dashboard; never commit `.env`. |
 | DEP-05 | pytest 9.1.1 and mongomock 4.3.0 for automated tests | Mock behavior diverges from Atlas or packages become incompatible | Run critical tests against a disposable real MongoDB database and pin the last compatible test versions. |
@@ -589,7 +595,7 @@ The project is licensed under **MIT**. The complete license is present at  Main/
 | Component/service | Current obligation or license | Primary source checked | Project action |
 |---|---|---|---|
 | Flask 3.1.3 | BSD-3-Clause | https://github.com/pallets/flask/blob/main/LICENSE.txt | Retain copyright/license notices in redistributed copies. |
-| PyMongo 4.18.1 | Apache-2.0 | https://github.com/mongodb/mongo-python-driver/blob/master/LICENSE | Retain license/notice terms if redistributed; do not imply MongoDB endorsement. |
+| PyMongo 4.18.3 | Apache-2.0 | https://github.com/mongodb/mongo-python-driver/blob/master/LICENSE | Retain license/notice terms if redistributed; do not imply MongoDB endorsement. |
 | python-dotenv 1.2.3 | BSD-3-Clause | https://github.com/theskumar/python-dotenv/blob/main/LICENSE | Retain the license notice in source/binary redistributions. |
 | Gunicorn 23.0.0 | MIT | https://github.com/benoitc/gunicorn/blob/master/LICENSE | Retain copyright and permission notice in redistributed copies. |
 | pytest 9.1.1 | MIT | https://github.com/pytest-dev/pytest/blob/main/LICENSE | Development-only; retain notice if redistributed. |

@@ -1,0 +1,150 @@
+{
+  "version": "0002",
+  "prerequisite": "0001",
+  "collections": [
+    {
+      "name": "group_chats",
+      "owner": "C4",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "_id",
+            "unit_id",
+            "name",
+            "name_key",
+            "membership_ids",
+            "created_by",
+            "created_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "unit_id": {
+              "bsonType": "objectId"
+            },
+            "name": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "name_key": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "membership_ids": {
+              "bsonType": "array",
+              "uniqueItems": true,
+              "items": {
+                "bsonType": "objectId"
+              }
+            },
+            "created_by": {
+              "bsonType": "objectId"
+            },
+            "created_at": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ],
+            [
+              "name_key",
+              1
+            ]
+          ],
+          "unique": true,
+          "name": "unique_group_name_per_unit"
+        },
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ],
+            [
+              "membership_ids",
+              1
+            ]
+          ],
+          "name": "group_participation"
+        }
+      ]
+    },
+    {
+      "name": "group_messages",
+      "owner": "C4",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "_id",
+            "unit_id",
+            "chat_id",
+            "author_id",
+            "author",
+            "body",
+            "created_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "unit_id": {
+              "bsonType": "objectId"
+            },
+            "chat_id": {
+              "bsonType": "objectId"
+            },
+            "author_id": {
+              "bsonType": "objectId"
+            },
+            "author": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "body": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "created_at": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "keys": [
+            [
+              "unit_id",
+              1
+            ],
+            [
+              "chat_id",
+              1
+            ],
+            [
+              "_id",
+              -1
+            ]
+          ],
+          "name": "group_history_pages"
+        }
+      ]
+    }
+  ]
+}

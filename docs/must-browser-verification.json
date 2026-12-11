@@ -1,0 +1,128 @@
+{
+  "browser": "158.0.8127.108",
+  "mode": "automated headless Google Chrome; no human/manual execution claimed",
+  "axe": [
+    {
+      "page": "register",
+      "width": 1440,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "login",
+      "width": 1440,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "register",
+      "width": 390,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "login",
+      "width": 390,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "dashboard",
+      "width": 1440,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "populated unit",
+      "width": 1440,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "assign rank",
+      "width": 1440,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "private group chat",
+      "width": 1440,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "dashboard",
+      "width": 390,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "populated unit",
+      "width": 390,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "assign rank",
+      "width": 390,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    },
+    {
+      "page": "private group chat",
+      "width": 390,
+      "axeVersion": "4.10.3",
+      "criticalSerious": [],
+      "otherViolations": []
+    }
+  ],
+  "keyboard": [
+    {
+      "task": "register",
+      "passed": true
+    },
+    {
+      "task": "sign in",
+      "passed": true
+    },
+    {
+      "task": "post message",
+      "passed": true
+    },
+    {
+      "task": "respond to event",
+      "passed": true
+    },
+    {
+      "task": "sign out",
+      "passed": true
+    }
+  ],
+  "xss": [
+    {
+      "view": "unit/profile/event/message fields",
+      "injectedElements": 0,
+      "dialogs": 0,
+      "escapedPayloadVisible": true
+    },
+    {
+      "view": "group name and group message",
+      "injectedElements": 0,
+      "dialogs": 0,
+      "escapedPayloadVisible": true
+    }
+  ],
+  "accessibilityPassed": true,
+  "xssAutomatedPassed": true
+}

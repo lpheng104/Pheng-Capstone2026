@@ -45,11 +45,29 @@ def rows():
                if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
                and node.targets[0].id in ('KNOWN', 'FIXED', 'CASES')}
     observed = json.loads((ROOT/'docs/milestone-11-run.json').read_text(encoding='utf-8'))['cases']
+    # Preserve historical Milestone 11 evidence; later increments carry their own run.
+    increment_path = ROOT/'docs/requirements-increment-run.json'
+    increment = json.loads(increment_path.read_text(encoding='utf-8')) if increment_path.exists() else {}
+    observed.update(increment.get('cases', {}))
+    release_evidence = {}
+    for name in ('must-local-verification.json', 'must-hosted-verification.json'):
+        path = ROOT/'docs'/name
+        if path.exists():
+            current = json.loads(path.read_text(encoding='utf-8'))
+            observed.update(current.get('cases', {}))
+            release_evidence.update(current.get('criteria', {}))
     for rid, priority, criteria in requirements():
         for i, criterion in enumerate(criteria, 1):
             cid = f'{rid}-AC{i}'
             test, level, status, defect, note = '', '', 'gap', '', 'No verified case for this criterion.'
-            if cid in catalog['CASES']:
+            if cid in increment.get('test_map', {}):
+                test=increment['test_map'][cid]
+                level='acceptance'
+                outcome=observed.get(test.split('::')[-1])
+                status='passed' if outcome=='passed' else 'failed' if outcome=='failed' else 'not-run'
+                defect='DEF-M11-06' if rid=='FR-CHAT-01' else ''
+                note='Named group-chat criterion verified in the current review increment.'
+            elif cid in catalog['CASES']:
                 test = f'{ACCEPTANCE}::test_written_criterion[{cid}]'
                 level = 'acceptance'
                 defect = catalog['KNOWN'].get(cid, catalog['FIXED'].get(cid, ''))
@@ -71,12 +89,23 @@ def rows():
             elif rid.startswith('NFR-') and priority == 'Must':
                 test, level, status = f'docs/milestone-11-manual-cases.md::{cid}', 'manual acceptance', 'not-run'
                 note = 'Procedure available; required observation pending.'
-            if status == 'passed' and rid in {'FR-CHAT-04', 'FR-CHAT-05'}:
+            if status == 'passed' and rid in {'FR-CHAT-04', 'FR-CHAT-05'} and cid not in increment.get('test_map', {}):
                 status, note = 'partial', 'Unit-wide chat exercised; distinct selectable group chat is absent.'
             if rid == 'FR-RANK-05' and status == 'passed':
                 status, note = 'partial', 'One prohibited administrative action checked; full hierarchy absent.'
             if rid == 'FR-CLNDR-02' and status == 'passed':
                 status, note = 'partial', 'Unit events verified; separately created calendar prerequisite absent.'
+            if cid in increment.get('criterion_ids', []):
+                note = 'Current requirement review run; see requirements-increment-run.json. Historical Milestone 11 record preserved.'
+            # Later evidence supersedes historical gap annotations only for its
+            # explicitly named criterion. Pending/manual observations stay pending.
+            if cid in release_evidence:
+                evidence = release_evidence[cid]
+                assert evidence['status'] in ('passed', 'partial', 'not-run', 'failed')
+                test = evidence['test_case_id']
+                level = evidence['level']
+                status = evidence['status']
+                note = evidence['note']
             yield dict(zip(FIELDS, (rid, priority, cid, test, level, status, defect, criterion, note)))
 
 

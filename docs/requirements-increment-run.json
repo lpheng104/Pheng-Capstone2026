@@ -1,0 +1,374 @@
+{
+  "base_commit": "876e2ddcf4d41a25f7ec10bf226166420993d759",
+  "candidate_commit": null,
+  "status": "combined uncommitted unit-removal/group-chat review; not deployed",
+  "recorded_utc": "2026-11-30T02:56:12.734331+00:00",
+  "environment": {
+    "operator": "OpenAI Codex assistant",
+    "environment": "development Windows PC; disposable loopback MongoDB 8.0.17",
+    "start_utc": "2026-11-30T02:49:59.250975+00:00",
+    "end_utc": "2026-11-30T02:52:58.975236+00:00",
+    "pytest_exit": 0,
+    "owned_mongodb_stopped": true,
+    "atlas_accessed": false
+  },
+  "counts": {
+    "passed": 148,
+    "xfail": 2
+  },
+  "criterion_ids": [
+    "FR-UNIT-03-AC1",
+    "FR-UNIT-03-AC2",
+    "FR-UNIT-03-AC3",
+    "FR-UNIT-03-AC4",
+    "FR-UNIT-03-AC5",
+    "FR-CHAT-01-AC1",
+    "FR-CHAT-01-AC2",
+    "FR-CHAT-01-AC3",
+    "FR-CHAT-01-AC4",
+    "FR-CHAT-01-AC5",
+    "FR-CHAT-02-AC1",
+    "FR-CHAT-02-AC2",
+    "FR-CHAT-02-AC3",
+    "FR-CHAT-02-AC4",
+    "FR-CHAT-02-AC5",
+    "FR-CHAT-02-AC6",
+    "FR-CHAT-03-AC1",
+    "FR-CHAT-03-AC2",
+    "FR-CHAT-03-AC3",
+    "FR-CHAT-03-AC4",
+    "FR-CHAT-03-AC5",
+    "FR-CHAT-04-AC1",
+    "FR-CHAT-04-AC2",
+    "FR-CHAT-04-AC3",
+    "FR-CHAT-04-AC4",
+    "FR-CHAT-04-AC5",
+    "FR-CHAT-05-AC1",
+    "FR-CHAT-05-AC2",
+    "FR-CHAT-05-AC3",
+    "FR-CHAT-05-AC4",
+    "FR-CHAT-05-AC5"
+  ],
+  "cases": {
+    "test_group_criterion[FR-CHAT-01-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-01-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-02-AC6]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-03-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-04-AC5]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC1]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC2]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC3]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC4]": "passed",
+    "test_group_criterion[FR-CHAT-05-AC5]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC1]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC2]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC3]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC4]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC5]": "passed"
+  },
+  "test_map": {
+    "FR-CHAT-01-AC1": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-01-AC1]",
+    "FR-CHAT-01-AC2": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-01-AC2]",
+    "FR-CHAT-01-AC3": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-01-AC3]",
+    "FR-CHAT-01-AC4": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-01-AC4]",
+    "FR-CHAT-01-AC5": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-01-AC5]",
+    "FR-CHAT-02-AC1": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-02-AC1]",
+    "FR-CHAT-02-AC2": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-02-AC2]",
+    "FR-CHAT-02-AC3": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-02-AC3]",
+    "FR-CHAT-02-AC4": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-02-AC4]",
+    "FR-CHAT-02-AC5": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-02-AC5]",
+    "FR-CHAT-02-AC6": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-02-AC6]",
+    "FR-CHAT-03-AC1": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-03-AC1]",
+    "FR-CHAT-03-AC2": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-03-AC2]",
+    "FR-CHAT-03-AC3": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-03-AC3]",
+    "FR-CHAT-03-AC4": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-03-AC4]",
+    "FR-CHAT-03-AC5": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-03-AC5]",
+    "FR-CHAT-04-AC1": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-04-AC1]",
+    "FR-CHAT-04-AC2": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-04-AC2]",
+    "FR-CHAT-04-AC3": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-04-AC3]",
+    "FR-CHAT-04-AC4": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-04-AC4]",
+    "FR-CHAT-04-AC5": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-04-AC5]",
+    "FR-CHAT-05-AC1": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-05-AC1]",
+    "FR-CHAT-05-AC2": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-05-AC2]",
+    "FR-CHAT-05-AC3": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-05-AC3]",
+    "FR-CHAT-05-AC4": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-05-AC4]",
+    "FR-CHAT-05-AC5": "tests/acceptance/test_group_chats.py::test_group_criterion[FR-CHAT-05-AC5]"
+  },
+  "integration_cases": {
+    "test_real_group_http_persists_messages_and_requires_reinvite_after_unit_readdition": "passed",
+    "test_populated_initial_database_upgrades_without_rewriting_legacy_data": "passed",
+    "test_unversioned_group_data_is_not_adopted_or_erased_implicitly": "passed",
+    "test_group_migration_requires_the_original_manifest_checksum": "passed",
+    "test_changed_applied_group_manifest_is_rejected": "passed",
+    "test_real_migration_ledger_and_validator": "passed",
+    "test_real_unique_username_survives_duplicate_write": "passed",
+    "test_real_message_read_through_store": "passed",
+    "test_member_removal_real_http_and_mongodb_rejects_existing_session": "passed"
+  },
+  "group_baseline": {
+    "test_group_criterion[FR-CHAT-01-AC1]": "failed",
+    "test_group_criterion[FR-CHAT-01-AC2]": "failed",
+    "test_group_criterion[FR-CHAT-01-AC3]": "failed",
+    "test_group_criterion[FR-CHAT-01-AC4]": "failed",
+    "test_group_criterion[FR-CHAT-01-AC5]": "failed"
+  },
+  "setup_checks": {
+    "operator": "OpenAI Codex assistant",
+    "start_utc": "2026-11-30T02:53:56.502775+00:00",
+    "end_utc": "2026-11-30T02:54:04.459144+00:00",
+    "checks": [
+      {
+        "check": "setup-first",
+        "exit": 0,
+        "signals": [
+          "APPLIED 0001",
+          "APPLIED 0002",
+          "SETUP COMPLETE. Next: .\\.venv\\Scripts\\python.exe script/start"
+        ]
+      },
+      {
+        "check": "setup-repeat",
+        "exit": 0,
+        "signals": [
+          "ALREADY APPLIED 0001",
+          "ALREADY APPLIED 0002",
+          "SETUP COMPLETE. Next: .\\.venv\\Scripts\\python.exe script/start"
+        ]
+      },
+      {
+        "check": "migration-cli-repeat",
+        "exit": 0,
+        "signals": [
+          "ALREADY APPLIED 0001",
+          "ALREADY APPLIED 0002"
+        ]
+      },
+      {
+        "check": "real-startup-and-health",
+        "exit": 0,
+        "signals": [
+          "STARTUP HEALTH PASS: both schema ledgers accepted"
+        ]
+      }
+    ],
+    "mode": "Existing pinned dependencies; setup --no-install, not a fresh install or human run",
+    "database": "dedicated loopback test_group_setup_skeleton; no Atlas access",
+    "owned_mongodb_stopped": true
+  },
+  "milestone11_record_modified": false,
+  "hours_log_modified": false,
+  "source_files": [
+    {
+      "path": "src/__init__.py",
+      "sha256": "0a7e032377b6a9dc136510c899bbca690f937cdb832b452aa26b6dca78bea952"
+    },
+    {
+      "path": "src/app.py",
+      "sha256": "47f5b5b6467b3806a08aefd57f2468799d83e50f5993f29b3293b239f1dcf97d"
+    },
+    {
+      "path": "src/configuration.py",
+      "sha256": "95fc492dc22319196ffcde5132fb2511c412367932177e88774ef4704518310e"
+    },
+    {
+      "path": "src/group_chats/__init__.py",
+      "sha256": "264f14209209c102217360e8263df704aadfec6b7c463457a1464272ea1a8165"
+    },
+    {
+      "path": "src/identity/__init__.py",
+      "sha256": "853882eaf2e6bf3e785ae2e89fc3ad2a7cd745a1c3683d7287fa2197984bcd88"
+    },
+    {
+      "path": "src/maintenance/__init__.py",
+      "sha256": "d01cd045767cf8880068517a0f9cc737afedd47e40bb1bd6178916625343eca0"
+    },
+    {
+      "path": "src/messaging/__init__.py",
+      "sha256": "bc1eeb028aba62de627752ba33ae7d137c0476e76239f3c31f7cd95ba7c5a935"
+    },
+    {
+      "path": "src/persistence/__init__.py",
+      "sha256": "52ae803b2417708b168059b43e8aa64a20fc79e5503be55ceb9441c21dea92c9"
+    },
+    {
+      "path": "src/scheduling/__init__.py",
+      "sha256": "b5eb548f859c83abc5485992f08d3a976bced7ea02cf55f523deb6e073429f0b"
+    },
+    {
+      "path": "src/static/style.css",
+      "sha256": "3e3c55667c2662f9c01d64660e0224919136295f3470b3606cd3c7b6dce8cb33"
+    },
+    {
+      "path": "src/templates/auth.html",
+      "sha256": "04d2cbc0522990520f144a2f60c84af5873f145451511a6d4eca52c156504aa1"
+    },
+    {
+      "path": "src/templates/base.html",
+      "sha256": "424540591618cf4cb4fb80eb91e876cbb07df897763855b9770694efeebe6dee"
+    },
+    {
+      "path": "src/templates/dashboard.html",
+      "sha256": "e4da9fe16061f2a2d0c5bcfc06f8163b57344740d67d9e35884c5e9146a0eeee"
+    },
+    {
+      "path": "src/templates/delete_event.html",
+      "sha256": "5ffd7955e63e8b87eb16cbfa9f3dc86e10d71a7fa048f335dc322d43e9da9536"
+    },
+    {
+      "path": "src/templates/error.html",
+      "sha256": "24922ad416121da687af03155dd0e2d05b7c49cd97222f6899b225cddc72a408"
+    },
+    {
+      "path": "src/templates/group_chat.html",
+      "sha256": "45c31c798cbba1c947839a325fe40bad3e4628d3abd46f0bda9dceaf539caa4e"
+    },
+    {
+      "path": "src/templates/group_members.html",
+      "sha256": "56854fb61f5933c22ac0269ccf7fa9816441e32e87721478b79b3cf6d1979a88"
+    },
+    {
+      "path": "src/templates/password.html",
+      "sha256": "de2976c1251d3e58a82877076c8ce415d02b3aa8566abebe6de9731d4502395f"
+    },
+    {
+      "path": "src/templates/unit.html",
+      "sha256": "d836794e486bb89fcd6fd08ffd020caa5a0901dc905b7198cbd6e30a12351d78"
+    },
+    {
+      "path": "src/unit_access/__init__.py",
+      "sha256": "1cf6df8a5bb9f597368ebc89dd14c366168d8b5bd8fdef0ff270587f61b1f1ef"
+    },
+    {
+      "path": "src/web/__init__.py",
+      "sha256": "ed0d1d06425bb42ef559216cec5beaae5e6b9afb66a871227a96a9e1bb0d76da"
+    },
+    {
+      "path": "migrations/0001_initial.json",
+      "sha256": "3246a4299e284c8a07a24d2599ec43ae4e613893647266b650baa11e236961fc"
+    },
+    {
+      "path": "migrations/0002_group_chats.json",
+      "sha256": "4d14993c95bc99c3b047a01bd96ff5c37f0a27f61c845bdecfa609646286b59d"
+    },
+    {
+      "path": "migrations/group_chats.py",
+      "sha256": "1f9e8ef9dea4d15374e930042425943e84a1928d34e5b326c7fe3ab558794c41"
+    },
+    {
+      "path": "migrations/run.py",
+      "sha256": "880c4510311508b17e61a32dd2bf3bef1b50c066e83bcce2211edfa69fecd704"
+    },
+    {
+      "path": "script/audit.py",
+      "sha256": "5fd3e1965d392948ab48d2de4961e27242d32f60de0b35ca659449b25d9f1aa2"
+    },
+    {
+      "path": "script/iteration1_http.py",
+      "sha256": "71dbe282909cdfaa5a8d3f417a8633dccbac19ba94029afbc75c4bc4306cc2a8"
+    },
+    {
+      "path": "script/manage.py",
+      "sha256": "9dbf1d93d4af840fbdbca03a54e0038ec69f9c40b9b5141cad2f45dc2131e7b7"
+    },
+    {
+      "path": "script/seed_iteration1.py",
+      "sha256": "c984c6ce9fee15b082261c4f8d6fe5b379da653255a123eda1bdacfc639e2c00"
+    },
+    {
+      "path": "script/smoke.py",
+      "sha256": "a3c18d47b58b0beeac831fe166bbd8fa76cc6345a785e61f1f6912c2f31391b6"
+    },
+    {
+      "path": "script/wait_http.py",
+      "sha256": "54962990817ba83a15dccb609dcd7955ed1ea26c54702e2d862de3583c25625a"
+    },
+    {
+      "path": "tests/acceptance/test_group_chats.py",
+      "sha256": "7a24cbc5b1ad32962ab0c877b25474c794ca0ca9cac5f8842947bfe86941467f"
+    },
+    {
+      "path": "tests/acceptance/test_group_security.py",
+      "sha256": "a8cb45afe28ec7d573afab9014d07007dba9b1cd1c9b342518b538ddcba0014f"
+    },
+    {
+      "path": "tests/acceptance/test_m11_criteria.py",
+      "sha256": "f3677099386ba292d1cfd4e537bd95a4a1ba1f70b048d2c2279707e6e513c746"
+    },
+    {
+      "path": "tests/acceptance/test_member_removal.py",
+      "sha256": "cf2f584897639b831ef39f79cb58f6e949ae16461d3ac27fbbae399afdd5c9eb"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "cecf61978a6396fc485ccbd6c1ca8ec78bb7670f91251d14f520a8f4750d8f7a"
+    },
+    {
+      "path": "tests/data/boundary.json",
+      "sha256": "5d4338ebf46c0a1127e5039e992a57adc15ed314648297680a94284d3fc1d9ee"
+    },
+    {
+      "path": "tests/data/generate.py",
+      "sha256": "cd5e0abb60b2fd2481a75ddd38c80b34e363a70aadbfc109754d938d83c074d9"
+    },
+    {
+      "path": "tests/data/happy.json",
+      "sha256": "a26bd38e23cbe4652399563ddabf730be3f8ffd753cefb2e84acd264b729f843"
+    },
+    {
+      "path": "tests/data/hostile.json",
+      "sha256": "a57fd657bb2d805c972486ce8fac2364909e40b06c9b8e654f13a93054b6f481"
+    },
+    {
+      "path": "tests/integration/test_group_http.py",
+      "sha256": "1aaf47849e95f5fb95403e3b571a267fed29b6100c1fb7fb633ab0ba0322073a"
+    },
+    {
+      "path": "tests/integration/test_group_migration.py",
+      "sha256": "e701f7d52ce035d6b9372b0bdfdda7aeee03582a5ad5d61c81740bdb70683489"
+    },
+    {
+      "path": "tests/integration/test_mongodb_m11.py",
+      "sha256": "70b1c40ddc73bbb7516255cce31494a6005602710e675f6ebbf699964fb45fa3"
+    },
+    {
+      "path": "tests/test_app.py",
+      "sha256": "85b79a45299845413ab3b88567ba85f66149c95d4f33018e16234456f26de505"
+    },
+    {
+      "path": "tests/test_iteration1.py",
+      "sha256": "449b7f9afe3e5c811237237df67a4d0334d3d99a5458b7c3a83c830cd52c2c03"
+    },
+    {
+      "path": "tests/test_skeleton.py",
+      "sha256": "afd6733f901ff557aa63fe9f1427516660c39e9fb493ba0f7e1a44dce1ce8d69"
+    },
+    {
+      "path": "tests/unit/test_m14_configuration.py",
+      "sha256": "8c7715912027b3a76959d21c81601f1f4eed2ca9d814196d39641e5a4deb54f3"
+    },
+    {
+      "path": "tests/unit/test_m14_contract_checker.py",
+      "sha256": "cafa78f79ee6fba091b8284ccee8a64cf5328dd979211c8e8d83d21cb172e27c"
+    },
+    {
+      "path": "tests/unit/test_password_m11.py",
+      "sha256": "4807bcd8331666993747e694a033aff35fc13a29bb6faa00fcc69b9644e254b8"
+    }
+  ]
+}

@@ -1,8 +1,12 @@
 # Root lock inputs; all transitive dependencies are pinned in requirements.lock.
 Flask==3.1.3
-pymongo==4.18.1
+pymongo==4.18.3
 python-dotenv==1.2.3
 gunicorn==23.0.0
 pytest==9.1.1
 mongomock==4.3.0
 ruff==0.14.2
+
+# Security-patched transitive constraints, 2026-12-06.
+dnspython==2.9.2
+Werkzeug==3.1.9

@@ -1,10 +1,12 @@
 # Accountabilibuddy
 
-Owner: Liam Pheng · Instructor: Dr. Litman · Release: 0.9.1 demo prerelease · Updated: 2026-11-29.
+> Release review: the candidate includes unit-member removal, private named groups, explicit calendars, initial member selection, Army ranks and reporting lines. It requires migrations 0002 and 0003 before startup. Review [the release plan](docs/must-completion-review.md) and [data inventory](docs/data-inventory.md). The review build is now live at the demo URL, pinned to commit 8a208dd from codex/must-release-2026-12-06. Main remains unchanged. See [actual deployment and hosted checks](docs/must-deployment-2026-12-06.md); the requirement matrix records all 28 Must requirements verified, including Liam Pheng's reported keyboard checklist result. Remaining Should criteria are not claimed complete.
+
+Owner: Liam Pheng · Instructor: Dr. Litman · Release: 0.10.0-rc.1 review build · Updated: 2026-12-06.
 
 ## 1. What it is, audience and non-goals
 
-A Flask/MongoDB web demo for fictional military-style unit communication, events and attendance intentions. Intended for course evaluation and successor development, not operational military use or sensitive personnel data. Accounts, a unit-wide chat, events, attendance responses and unit roles exist. Native mobile apps, offline use, real-time push, isolated subgroup chat and a supported member-removal workflow are not delivered. The last recorded Milestone 11 suite had 70 passes and four strict expected failures; this is not full requirement acceptance. Read the [defect log](docs/defect-log.md) before adopting it.
+A Flask/MongoDB web demo for fictional military-style unit communication, events and attendance intentions. Intended for course evaluation and successor development, not operational military use or sensitive personnel data. The candidate supports accounts, unit-wide and private group messaging, calendars/events, attendance intentions, role/rank assignment and scoped leadership. Native mobile apps, offline use and real-time chat updates remain outside this build. Evidence of completed criteria belongs in the [traceability matrix](docs/traceability.csv); a working screen alone does not establish every requirement.
 
 ## 2. Demo
 

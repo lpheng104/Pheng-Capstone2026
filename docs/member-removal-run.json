@@ -1,0 +1,61 @@
+{
+  "base_commit": "876e2ddcf4d41a25f7ec10bf226166420993d759",
+  "candidate_commit": null,
+  "status": "uncommitted review candidate; not deployed",
+  "recorded_utc": "2026-11-30T02:37:10.905203+00:00",
+  "source_sha256": {
+    "src/app.py": "83881f674a4254fdc24573582ba38db572fe83bff678409c5d0817d77be9e91f",
+    "src/templates/unit.html": "dbdb3f5a210878535f67f4720bd6cc2207dccd22187cc354f6b203149b52a9c9",
+    "tests/acceptance/test_m11_criteria.py": "729b8679a634c04aed692033c9cdf4acb78abf9adafccd12d8f3df4c54087169",
+    "tests/acceptance/test_member_removal.py": "cf2f584897639b831ef39f79cb58f6e949ae16461d3ac27fbbae399afdd5c9eb",
+    "tests/integration/test_mongodb_m11.py": "d3b3641d249686bab28dcfef5785fd2e38acc02dc6ea57ed456837febdca43b3"
+  },
+  "environment": {
+    "operator": "OpenAI Codex assistant",
+    "environment": "development Windows PC; disposable loopback MongoDB 8.0.17",
+    "start_utc": "2026-11-30T02:33:54.984622+00:00",
+    "end_utc": "2026-11-30T02:35:55.661684+00:00",
+    "pytest_exit": 0,
+    "owned_mongodb_stopped": true,
+    "atlas_accessed": false
+  },
+  "counts": {
+    "passed": 103,
+    "xfail": 3
+  },
+  "criterion_ids": [
+    "FR-UNIT-03-AC1",
+    "FR-UNIT-03-AC2",
+    "FR-UNIT-03-AC3",
+    "FR-UNIT-03-AC4",
+    "FR-UNIT-03-AC5"
+  ],
+  "cases": {
+    "test_written_criterion[FR-UNIT-03-AC1]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC2]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC3]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC4]": "passed",
+    "test_written_criterion[FR-UNIT-03-AC5]": "passed"
+  },
+  "baseline_cases": {
+    "test_written_criterion[FR-UNIT-03-AC1]": "failed",
+    "test_written_criterion[FR-UNIT-03-AC2]": "failed",
+    "test_written_criterion[FR-UNIT-03-AC3]": "failed",
+    "test_written_criterion[FR-UNIT-03-AC4]": "failed",
+    "test_written_criterion[FR-UNIT-03-AC5]": "passed"
+  },
+  "real_http_mongo_case": "passed",
+  "security_cases": {
+    "test_existing_session_loses_all_unit_access_but_keeps_account_other_unit_and_history": "passed",
+    "test_leader_can_remove_ordinary_member": "passed",
+    "test_owner_is_protected_from_removal[owner]": "passed",
+    "test_owner_is_protected_from_removal[outsider]": "passed",
+    "test_only_owner_can_remove_another_leader": "passed",
+    "test_other_unit_owner_has_no_cross_unit_removal_privilege": "passed",
+    "test_remove_requires_csrf_and_get_never_removes[None]": "passed",
+    "test_remove_requires_csrf_and_get_never_removes[tampered]": "passed",
+    "test_repeat_removal_is_safe_and_does_not_remove_another_membership": "passed",
+    "test_invalid_removal_input_never_writes[]": "passed",
+    "test_invalid_removal_input_never_writes[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]": "passed"
+  }
+}

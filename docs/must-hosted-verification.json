@@ -1,0 +1,109 @@
+{
+  "recorded_utc": "2026-12-07T02:07:46.757855+00:00",
+  "client_date": "2026-12-06",
+  "operator": "OpenAI Codex assistant",
+  "source_commit": "8a208ddbeab33bfc7b75e1b857e78f41bf08aae1",
+  "review_branch": "codex/must-release-2026-12-06",
+  "ci_url": "https://github.com/lpheng104/Pheng-Capstone2026/actions/runs/47730372798",
+  "render": {
+    "service_id": "srv-dbkk7umi0phs73agshig",
+    "deploy_id": "dep-dcb0teavcj2c73bk3n5g",
+    "started_local": "2026-12-06 19:41:13 America/Chicago",
+    "reported_duration_seconds": 50.5,
+    "observed_status": "Deploy succeeded | Live",
+    "url": "https://accountabilibuddy-demo.onrender.com"
+  },
+  "migrations": {
+    "versions_applied": [
+      "0002",
+      "0003"
+    ],
+    "private_backup_verified": true,
+    "claim_boundary": "Verified private BSON exports; no provider point-in-time or tested restore claimed."
+  },
+  "criteria": {
+    "NFR-PERF-01-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/evidence/hosted-performance-2026-12-06.json",
+      "level": "hosted acceptance",
+      "note": "Exact deployed commit 8a208dd; verified 50-member/100-message/25-event fixture; 20 authenticated requests after one excluded warm-up; p95 586.146 ms <= 1500 ms."
+    },
+    "NFR-PERF-02-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/evidence/hosted-performance-2026-12-06.json",
+      "level": "hosted acceptance",
+      "note": "Same hosted dataset and requests; maximum measured HTML body 204688 bytes <= 512000 bytes."
+    },
+    "NFR-SEC-04-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-hosted-verification.json::visible_markup_checks",
+      "level": "hosted visible/manual acceptance",
+      "note": "Codex visibly inspected dashboard, unit/messages/events/roster, private group, participants, event confirmation, rank and account forms; payload remained literal text, zero script/handler nodes and no alerts. Engineering inspection, not Liam Pheng personal execution."
+    },
+    "NFR-ACCSS-02-AC1": {
+      "status": "passed",
+      "test_case_id": "docs/must-hosted-verification.json::keyboard_chrome_manual",
+      "level": "owner-reported manual acceptance",
+      "note": "Liam Pheng reported \u201ceverything worked\u201d after the explicit Chrome at 100% zoom, keyboard-only, five-task and visible-focus checklist. This is owner-reported evidence, not an assistant-observed recording."
+    }
+  },
+  "visible_markup_checks": {
+    "payload": "<script>alert(1)</script>",
+    "views": [
+      "dashboard",
+      "unit feed",
+      "event and attendance",
+      "unit roster and supervisor labels",
+      "private group chat",
+      "group participant management",
+      "delete-event confirmation (no deletion submitted)",
+      "rank assignment",
+      "account password form (read only)"
+    ],
+    "script_elements": 0,
+    "injected_handler_elements": 0,
+    "alert_dialogs": 0,
+    "literal_text_displayed": true,
+    "operator": "Codex via visible in-app browser; not a human student-run observation"
+  },
+  "keyboard_chrome_manual": {
+    "status": "passed",
+    "tester": "Liam Pheng",
+    "date": "2026-12-06",
+    "evidence_kind": "Owner report after the specific Chrome/100%-zoom/keyboard-only checklist; no independent recording or timing supplied.",
+    "exact_reply": "everything worked",
+    "tasks": {
+      "register": "reported passed",
+      "sign_in": "reported passed",
+      "post_message": "reported passed",
+      "respond_to_event": "reported passed",
+      "sign_out": "reported passed"
+    },
+    "focus_and_order": "Reported successful in response to the checklist asking for visible focus and logical keyboard order.",
+    "supplemental_automated_tasks_passed": 5
+  },
+  "main_unchanged": true,
+  "hours_log_unchanged": true,
+  "test_fixture_cleanup": {
+    "fixture_removed": true,
+    "removed_counts": {
+      "responses": 626,
+      "group_messages": 1,
+      "group_chats": 1,
+      "messages": 101,
+      "calendars": 1,
+      "memberships": 51,
+      "events": 25,
+      "units": 1,
+      "users": 51
+    }
+  },
+  "baseline_preservation": {
+    "baseline_records_checked": 26,
+    "baseline_original_fields_preserved": true,
+    "observed_added_optional_fields": {
+      "memberships.supervisor_id": 1
+    },
+    "scope": "Original record IDs from the private verified BSON export; no contents published."
+  }
+}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('unit_page',unit_id=unit._id) }}">← {{ unit.name }}</a><h1>Manage participants: {{ chat.name }}</h1>
+<p>Managing participants does not grant access to messages. Select or add yourself explicitly if you need to participate.</p>
+{% if can_read %}<p><a href="{{ url_for('group_chat_page',unit_id=unit._id,chat_id=chat._id) }}">Open group chat</a></p>{% endif %}
+<section class="card"><h2>Current participants</h2><ul>{% for row in participants %}{% if row.user %}<li>{{ row.user.name }} · @{{ row.user.username }}</li>{% endif %}{% else %}<li>No current participants.</li>{% endfor %}</ul></section>
+<section class="card"><h2>Add participant</h2><form method="post" action="{{ url_for('manage_group_members',unit_id=unit._id,chat_id=chat._id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Username to add<input name="username" required maxlength="32"></label><button>Add participant</button></form></section>
+<section class="card"><h2>Remove participant</h2><p>Removal revokes this group's history and posting access. The account and stored messages stay intact.</p><form method="post" action="{{ url_for('remove_group_member',unit_id=unit._id,chat_id=chat._id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Username to remove<input name="username" required maxlength="32"></label><button>Remove participant</button></form></section>
+{% endblock %}

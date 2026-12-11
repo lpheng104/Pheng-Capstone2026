@@ -1,5 +1,7 @@
 # Technical Specification — Accountabilibuddy
 
+> December 6 candidate (not yet deployed): private groups, explicit calendars, reporting lines and scoped events are added in migrations 0002/0003. Unit-page assembly reuses one request-authorized roster and batches user/response reads. See [release review](must-completion-review.md). Historical published-main design below is retained as dated history.
+
 ## 0 — Overview (as built)
 
 Documentation baseline: main commit `6bd899a6cb3f996a8b1309e06f5c7e9e01b30008`, November 22, 2026. Historical Week 6 target design remains below. Its older FR-AUTH/FR-EVT identifiers and design promises do not supersede the current requirements/criterion matrix.

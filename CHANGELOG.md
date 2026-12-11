@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.0.0] — 2026-12-10
+
+- Merge the verified Final-release application and evidence into main while retaining the presentation, retrospective PDF, signed integrity statement and owner-maintained hours records.
+- Release includes unit membership removal, private named groups, explicit calendars, Army rank selection and reporting-line authorization; database migrations 0002/0003 are required.
+- December 6 evidence records 204 passing tests, 28/28 Must requirements verified and hosted p95 response time of 586 ms. These dated results do not substitute for an independent clean-machine run of this final tag.
+- Known gaps: interrupted event cleanup (#49), manual chat refresh, ten requirements not fully verified, missing individual change-request records and final-tag independent human installation evidence. Older milestone documents retain their historical results.
+- Final packaging and merge checks are recorded by GitHub Actions on the submitted commit. This release does not claim the normal-tier audit is complete or submit anything to Canvas.
+
+## [Unreleased] — requirement implementation review
+
+### Added
+- Initial unit-member selection, explicit calendars, username-driven roles/ranks, Army rank options, reporting lines and scoped leader events; migrations 0002/0003 required. Publication/final observations pending.
+- Request-local read batching and security-patched dnspython 2.9.2 / PyMongo 4.18.3 / Werkzeug 3.1.9.
+- FR-CHAT-01..05: selectable named groups, participant management, isolated attributed messages and paginated history. All 26 written criteria verified in review; no implicit admin/creator content access.
+- Additive migration 0002 for group collections/validators/indexes, required at startup. Existing 0001/legacy data unchanged; review the hosted migration and code-rollback plan before any deployment.
+- FR-UNIT-03: username-based authorized unit-member removal; all five acceptance criteria, retained-session denial, other-unit/history preservation, owner/leader safeguards and real HTTP/MongoDB regression coverage.
+
+### Fixed
+- DEF-M11-06 in review: distinct private group chats; no tag/deployment change.
+- DEF-M11-05 in review: supported member access revocation. Not merged, deployed or included in v0.9.1 yet. Calendar and rank-selector fixes are also present in the December 6 candidate; exact-source verification and deployment are recorded separately.
+
+
 ## [0.9.1] — 2026-11-29
 
 ### Added

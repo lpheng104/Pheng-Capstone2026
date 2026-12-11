@@ -67,6 +67,12 @@ def main():
     manifest, digest = load_manifest()
     if not args.apply:
         print(f"PLAN {manifest['version']}: {len(manifest['collections'])} collections")
+        from migrations.group_chats import load_manifest as group_manifest
+        groups,group_digest=group_manifest()
+        print(f"PLAN {groups['version']}: {len(groups['collections'])} additive collections; SHA-256 {group_digest}")
+        from migrations.command_calendar import load_manifest as command_manifest
+        commands,command_digest=command_manifest()
+        print(f"PLAN {commands['version']}: explicit calendars and optional command fields; SHA-256 {command_digest}")
         print('No connection made. SHA-256 ' + digest)
         return 0
     uri, name = os.getenv('MONGODB_URI'), os.getenv('MONGODB_DATABASE')
@@ -80,6 +86,10 @@ def main():
                          timeoutMS=5000, retryReads=False, retryWrites=False, tz_aware=True) as client:
             with timeout(60):
                 print(apply(client[name], manifest, digest))
+                from migrations.group_chats import apply as apply_groups
+                print(apply_groups(client[name]))
+                from migrations.command_calendar import apply as apply_commands
+                print(apply_commands(client[name]))
     except Exception as error:
         print('ERROR: migration incomplete (' + type(error).__name__ + '). Inspect target state before retrying.')
         return 1
