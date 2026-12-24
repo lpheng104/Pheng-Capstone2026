@@ -115,6 +115,7 @@ The [CI workflow](.github/workflows/ci.yml) runs pinned setup, lint, secret scan
 
 | Symptom | Next action |
 |---|---|
+| `Checkout Python was not found` from `script/start`, `script/test`, or `script/smoke` | Run `python script/setup` from the repository root, then retry. |
 | `COMMAND FAILED: ServerSelectionTimeoutError` | Check MongoDB availability and target configuration before retrying. |
 | `OperationFailure` against Atlas | Check database-user credentials and scoped Network Access, not the Atlas website login. |
 | Existing administrator username | Sign in with its chosen password; setup token does not reset that password. |
